@@ -1,0 +1,1625 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEP/AJO/CJA Training Simulator</title>
+    <style>
+        :root {
+            --primary: #FF9500;
+            --secondary: #A855F7;
+            --dark: #1a1a2e;
+            --light: #f5f5f5;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(90deg, var(--dark), var(--primary));
+            color: white;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-section img {
+            height: 50px;
+            border-radius: 8px;
+            background: white;
+            padding: 4px;
+        }
+
+        .logo-section h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .header-contact {
+            text-align: right;
+        }
+
+        .header-contact p {
+            margin: 2px 0;
+            font-size: 12px;
+        }
+
+        .header-contact a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .nav-tabs {
+            display: flex;
+            gap: 0;
+            background: white;
+            border-bottom: 3px solid var(--primary);
+            padding: 0 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-tab {
+            padding: 16px 24px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 14px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tab:hover {
+            color: var(--primary);
+        }
+
+        .nav-tab.active {
+            color: var(--primary);
+            border-bottom: 4px solid var(--primary);
+            margin-bottom: -3px;
+        }
+
+        /* ===== CONTAINER & LAYOUT ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ===== CARDS & SECTIONS ===== */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--primary);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            font-size: 20px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 {
+            color: var(--dark);
+            font-size: 16px;
+            margin-bottom: 12px;
+            margin-top: 16px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        /* ===== BUTTONS & FORMS ===== */
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #ff7a00);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 149, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4);
+        }
+
+        .btn-small {
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 16px 0;
+        }
+
+        select, input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        /* ===== PROFILE DISPLAY ===== */
+        .profile-badge {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .profile-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 12px 0;
+        }
+
+        .detail-row {
+            background: #f9f9f9;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .detail-label {
+            font-size: 11px;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* ===== IDENTITY GRAPH VISUALIZATION ===== */
+        .identity-graph {
+            background: #f0f4f8;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .identity-node {
+            background: white;
+            border: 3px solid var(--primary);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-weight: 600;
+            font-size: 12px;
+            text-align: center;
+            min-width: 100px;
+            box-shadow: 0 2px 6px rgba(255, 149, 0, 0.2);
+        }
+
+        .identity-edge {
+            position: absolute;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            top: 50%;
+        }
+
+        /* ===== EVENTS & LOGS ===== */
+        .event-log {
+            background: #0f1419;
+            color: #00ff00;
+            padding: 16px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin: 16px 0;
+            border-left: 4px solid var(--success);
+        }
+
+        .event-item {
+            margin: 8px 0;
+            padding: 8px;
+            background: rgba(0, 255, 0, 0.05);
+            border-left: 2px solid var(--success);
+            padding-left: 12px;
+        }
+
+        .event-timestamp {
+            color: #ff9500;
+            font-weight: 600;
+        }
+
+        .event-type {
+            color: #00ff00;
+            font-weight: 600;
+        }
+
+        /* ===== PRODUCTS ===== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #eee;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(255, 149, 0, 0.2);
+        }
+
+        .product-image {
+            background: linear-gradient(135deg, #e0e7ff, #f3e8ff);
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 12px;
+        }
+
+        .product-info {
+            padding: 12px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .product-price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .product-stock {
+            font-size: 11px;
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        /* ===== POPUPS & MODALS ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 16px;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-btn:hover {
+            color: var(--text);
+        }
+
+        .modal-body {
+            margin: 20px 0;
+        }
+
+        .modal-footer {
+            margin-top: 24px;
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        /* ===== AUDIENCE & SEGMENT BADGES ===== */
+        .audience-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 16px 0;
+        }
+
+        .audience-badge {
+            background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+            border-left: 4px solid var(--secondary);
+            color: #1e40af;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .audience-badge.active {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            border-left-color: var(--dark);
+        }
+
+        /* ===== METRICS CARDS ===== */
+        .metric-card {
+            background: linear-gradient(135deg, #f0f4f8, #e1e8ed);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            border-left: 4px solid var(--primary);
+        }
+
+        .metric-label {
+            font-size: 11px;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .metric-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* ===== TABLES ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary), #ff7a00);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 12px;
+        }
+
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        /* ===== INFO BOX ===== */
+        .info-box {
+            background: #e0f2fe;
+            border-left: 4px solid #0284c7;
+            padding: 16px;
+            border-radius: 6px;
+            margin: 16px 0;
+            color: #0c4a6e;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .info-box strong {
+            color: #075985;
+        }
+
+        /* ===== STEP INDICATOR ===== */
+        .step-indicator {
+            display: flex;
+            gap: 16px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            background: #f0f0f0;
+            border: 2px solid #ddd;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #666;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .step.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .step.completed {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+
+        /* ===== JOURNEY MAP ===== */
+        .journey-map {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            min-height: 200px;
+        }
+
+        .journey-node {
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 12px 0;
+            font-weight: 600;
+            color: var(--primary);
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .journey-node::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav-tabs {
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+
+        /* ===== LESSON PANEL ===== */
+        .lesson-panel {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-left: 4px solid var(--warning);
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+            color: #92400e;
+        }
+
+        .lesson-panel h4 {
+            color: #b45309;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lesson-panel ol, .lesson-panel ul {
+            margin: 12px 0 12px 24px;
+        }
+
+        .lesson-panel li {
+            margin: 8px 0;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: white;
+            border-top: 2px solid var(--primary);
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .success-message {
+            background: #d1fae5;
+            border-left: 4px solid var(--success);
+            color: #065f46;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 12px 0;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            border-left: 4px solid var(--danger);
+            color: #7f1d1d;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 12px 0;
+            font-size: 12px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="logo-section">
+            <div>
+                <h1>AEP/AJO/CJA Training Simulator</h1>
+                <p style="font-size: 11px; margin: 2px 0;">AEP • AJO • CJA • Real-Time CDP</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== NAVIGATION ===== -->
+    <div class="nav-tabs">
+        <button class="nav-tab active" onclick="switchPage('aep')">
+            📊 AEP: Identity & Profiles
+        </button>
+        <button class="nav-tab" onclick="switchPage('ajo')">
+            🎯 AJO: Journeys & Offers
+        </button>
+        <button class="nav-tab" onclick="switchPage('cja')">
+            📈 CJA: Analytics & Metrics
+        </button>
+    </div>
+
+    <!-- ===== MAIN CONTAINER ===== -->
+    <div class="container">
+
+        <!-- ===== PAGE 1: AEP ===== -->
+        <div id="aep" class="page active">
+            <div class="card">
+                <h2>🏢 Step 1: Load Customer Profile (AEP Data Layer)</h2>
+                <p>Select a customer from your Aramark database to view their unified profile, identity graph, and event history.</p>
+                
+                <div class="info-box">
+                    <strong>💡 Why this matters:</strong> In Adobe Experience Platform (AEP), every customer must have a primary identity (customerid) that links to secondary identities (email, ECID). This unified profile enables real-time personalization and journey decisions.
+                </div>
+
+                <div class="btn-group">
+                    <select id="customerSelect" style="flex: 1;">
+                        <option value="">-- Select a Customer --</option>
+                        <option value="CUST-1101">CUST-1101 | Aaron Stone | Silver | 5821 points</option>
+                        <option value="CUST-1102">CUST-1102 | Emily Cruz | Gold | 14822 points</option>
+                        <option value="CUST-1103">CUST-1103 | Daniel Lopez | Platinum | 22411 points</option>
+                        <option value="CUST-1104">CUST-1104 | Sophia Nguyen | Silver | 7329 points</option>
+                        <option value="CUST-1105">CUST-1105 | Marcus Bennett | Gold | 19902 points</option>
+                        <option value="CUST-1106">CUST-1106 | Olivia Reed | Silver | 8891 points</option>
+                        <option value="CUST-1107">CUST-1107 | Ethan Adams | Platinum | 25490 points</option>
+                        <option value="CUST-1108">CUST-1108 | Grace Morgan | Gold | 16334 points</option>
+                        <option value="CUST-1109">CUST-1109 | Liam Ortiz | Silver | 5231 points</option>
+                        <option value="CUST-1110">CUST-1110 | Ava Price | Silver | 18992 points</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="loadProfile()">Load Profile</button>
+                </div>
+            </div>
+
+            <!-- Profile Display -->
+            <div id="profileContainer" style="display: none;">
+                <div class="card">
+                    <h3>✅ Real-Time Customer Profile</h3>
+                    <div id="profileBadge" class="profile-badge"></div>
+                    
+                    <div class="profile-details" id="profileDetails"></div>
+
+                    <h3 style="margin-top: 24px;">Identity Graph Visualization</h3>
+                    <div class="info-box">
+                        <strong>🔗 Identity Stitching:</strong> Below you see how this customer's identities are linked in AEP. Each node (customerid, email, ECID) represents a different identity namespace. They are merged into one unified profile.
+                    </div>
+                    <div class="identity-graph" id="identityGraph"></div>
+
+                    <h3 style="margin-top: 24px;">XDM Schema Mapping</h3>
+                    <table>
+                        <tr>
+                            <th>Field</th>
+                            <th>Value</th>
+                            <th>Dataset</th>
+                            <th>Notes</th>
+                        </tr>
+                        <tr>
+                            <td>customerid (Primary Identity)</td>
+                            <td id="xdmCustomerid">-</td>
+                            <td>AramarkCustomerProfile</td>
+                            <td>Profile enablement: YES</td>
+                        </tr>
+                        <tr>
+                            <td>email (Secondary Identity)</td>
+                            <td id="xdmEmail">-</td>
+                            <td>AramarkCustomerProfile</td>
+                            <td>Used for cross-channel orchestration</td>
+                        </tr>
+                        <tr>
+                            <td>loyaltypoints</td>
+                            <td id="xdmLoyalty">-</td>
+                            <td>AramarkCustomerProfile</td>
+                            <td>Drives segmentation (HighValueLoyalists)</td>
+                        </tr>
+                        <tr>
+                            <td>engagementScore</td>
+                            <td id="xdmEngagement">-</td>
+                            <td>AramarkCustomerProfile</td>
+                            <td>Used for churn prediction & retargeting</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Event History -->
+                <div class="card">
+                    <h3>📋 Event History (Last 6 Months)</h3>
+                    <div class="info-box">
+                        <strong>📊 Why this matters:</strong> These are ExperienceEvents linked to the customer. Each event (productView, ctaClick, conversion) is captured in real-time and used for journey triggering and analytics.
+                    </div>
+
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <tr>
+                                <th>Date</th>
+                                <th>Event Type</th>
+                                <th>Dataset</th>
+                                <th>Details</th>
+                                <th>Action</th>
+                            </tr>
+                            <tr>
+                                <td>2025-11-01 08:12</td>
+                                <td>productView</td>
+                                <td>AramarkExperienceEventProductView</td>
+                                <td>Viewed Lavazza Pro</td>
+                                <td><button class="btn btn-small btn-primary" onclick="showEventDetail('productView', 'Lavazza Pro')">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>2025-11-01 08:14</td>
+                                <td>ctaClick</td>
+                                <td>AramarkExperienceEventCTAClick</td>
+                                <td>Clicked "Add to Cart"</td>
+                                <td><button class="btn btn-small btn-primary" onclick="showEventDetail('ctaClick', 'Add to Cart')">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>2025-11-02 14:30</td>
+                                <td>conversion</td>
+                                <td>AramarkExperienceEventConversion</td>
+                                <td>Purchased • ₹45,000</td>
+                                <td><button class="btn btn-small btn-primary" onclick="showEventDetail('conversion', 'Purchase')">View</button></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Data Lineage -->
+                <div class="card">
+                    <h3>🔄 Data Lineage & Ingestion Flow</h3>
+                    <div class="info-box">
+                        <strong>📈 The Journey:</strong> CustomerProfile.csv → AramarkCustomerProfile Schema → DSAramarkCustomerProfile Dataset → Enable Real-Time Profile → Available for Segments & Journeys in AJO → Connected to CJA for Analytics
+                    </div>
+                    
+                    <div class="step-indicator">
+                        <div class="step completed">1</div>
+                        <div class="step completed">2</div>
+                        <div class="step completed">3</div>
+                        <div class="step completed">4</div>
+                        <div class="step active">5</div>
+                        <div class="step">6</div>
+                    </div>
+
+                    <div class="lesson-panel">
+                        <h4>📝 Steps Completed:</h4>
+                        <ol>
+                            <li><strong>Step 1 (Data Ingestion):</strong> CSV uploaded to AEP</li>
+                            <li><strong>Step 2 (Schema Creation):</strong> XDM Individual Profile schema created</li>
+                            <li><strong>Step 3 (Dataset Creation):</strong> Dataset created from schema</li>
+                            <li><strong>Step 4 (Real-Time Profile):</strong> Profile enabled for unified customer view</li>
+                            <li><strong>Step 5 (You are here):</strong> Inspecting the unified profile</li>
+                            <li><strong>Step 6 (Next):</strong> Move to AJO to create segments & journeys</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== PAGE 2: AJO ===== -->
+        <div id="ajo" class="page">
+            <div class="card">
+                <h2>🎯 Step 2: Build Journeys & Audience Segments (AJO)</h2>
+                <p>In Adobe Journey Optimizer (AJO), we create audience segments based on customer behavior and orchestrate personalized journeys with automated actions and offers.</p>
+                
+                <div class="info-box">
+                    <strong>💡 Why this matters:</strong> Journey Optimizer reads the unified profiles from AEP, evaluates them against segment rules, triggers journeys, and dispatches personalized messages & offers in real-time.
+                </div>
+            </div>
+
+            <!-- Audiences Section -->
+            <div class="card">
+                <h3>👥 Pre-Built Audience Segments</h3>
+                <p>These segments are automatically populated as events flow into AEP. Each segment triggers different journeys in AJO.</p>
+                
+                <div class="grid-2">
+                    <div>
+                        <div class="audience-badge active">
+                            ✅ ActiveCoffeeBuyers
+                        </div>
+                        <p style="font-size: 12px; color: #666; margin: 8px 0;">
+                            <strong>Rule:</strong> eventType = conversion AND productCategory = "Coffee Machine" AND status = active<br>
+                            <strong>Members:</strong> 12<br>
+                            <strong>Journey:</strong> Cross-Sell Journey
+                        </p>
+                    </div>
+                    <div>
+                        <div class="audience-badge">
+                            ChurnRisk
+                        </div>
+                        <p style="font-size: 12px; color: #666; margin: 8px 0;">
+                            <strong>Rule:</strong> eventType = ctaClick AND conversionFlag = FALSE AND daysSinceLastConversion > 90<br>
+                            <strong>Members:</strong> 5<br>
+                            <strong>Journey:</strong> Reactivation Journey
+                        </p>
+                    </div>
+                    <div>
+                        <div class="audience-badge">
+                            HighValueLoyalists
+                        </div>
+                        <p style="font-size: 12px; color: #666; margin: 8px 0;">
+                            <strong>Rule:</strong> loyaltypoints >= 1000 AND membershipstatus = active<br>
+                            <strong>Members:</strong> 8<br>
+                            <strong>Journey:</strong> Premium Upgrade Journey
+                        </p>
+                    </div>
+                    <div>
+                        <div class="audience-badge">
+                            AbandonedBrowsers
+                        </div>
+                        <p style="font-size: 12px; color: #666; margin: 8px 0;">
+                            <strong>Rule:</strong> eventType = productView AND NOT conversion within 24h<br>
+                            <strong>Members:</strong> 3<br>
+                            <strong>Journey:</strong> Abandonment Recovery
+                        </p>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="showModal('segmentModal')">📊 View All Segments</button>
+                    <button class="btn btn-secondary" onclick="showModal('triggerModal')">⚡ View Triggers</button>
+                </div>
+            </div>
+
+            <!-- Journey Map -->
+            <div class="card">
+                <h3>🚀 Active Journeys</h3>
+                <p>These journeys automatically orchestrate messages, offers, and actions based on customer behavior.</p>
+
+                <div class="grid-2">
+                    <div>
+                        <h4 style="color: var(--primary); margin-bottom: 12px;">Journey 1: Cross-Sell Journey</h4>
+                        <div class="journey-map">
+                            <div class="journey-node">Entry: ActiveCoffeeBuyers</div>
+                            <div class="journey-node">Decision: Has accessories purchased?</div>
+                            <div class="journey-node">Action: Send "Accessories 20% Off" Offer</div>
+                            <div class="journey-node">Wait: 2 days</div>
+                            <div class="journey-node">Action: Send Thank You Email</div>
+                            <div class="journey-node">Exit: Journey Complete</div>
+                        </div>
+                        <button class="btn btn-primary btn-small" onclick="simulateJourney('cross-sell')">▶ Simulate Entry</button>
+                    </div>
+
+                    <div>
+                        <h4 style="color: var(--primary); margin-bottom: 12px;">Journey 2: Reactivation Journey</h4>
+                        <div class="journey-map">
+                            <div class="journey-node">Entry: ChurnRisk Segment</div>
+                            <div class="journey-node">Action: Send "We Miss You" Push</div>
+                            <div class="journey-node">Wait: 48 hours</div>
+                            <div class="journey-node">Decision: User re-engaged?</div>
+                            <div class="journey-node">Action: Send "Free Shipping" Offer</div>
+                            <div class="journey-node">Exit: Reactivation Complete</div>
+                        </div>
+                        <button class="btn btn-primary btn-small" onclick="simulateJourney('reactivation')">▶ Simulate Entry</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Offer Decisioning -->
+            <div class="card">
+                <h3>🎁 Offer Decisioning Engine</h3>
+                <p>These offers are automatically selected and dispatched based on customer eligibility rules and priority.</p>
+
+                <div class="info-box">
+                    <strong>📌 How it works:</strong> When a customer enters a journey node, the decisioning engine evaluates all active offers against their profile. The highest-priority eligible offer is selected and personalized.
+                </div>
+
+                <div class="grid-3">
+                    <div style="background: #f0fdf4; border-left: 4px solid var(--success); padding: 12px; border-radius: 6px;">
+                        <strong>OFF-001</strong><br>
+                        Lavazza Pro Upgrade<br>
+                        <span style="font-size: 11px; color: #666;">Priority: High | Email</span><br>
+                        <span style="font-size: 11px; color: #666;">Rule: machinetype = Lavazza</span>
+                    </div>
+                    <div style="background: #fef3c7; border-left: 4px solid var(--warning); padding: 12px; border-radius: 6px;">
+                        <strong>OFF-002</strong><br>
+                        We Miss You 15% Off<br>
+                        <span style="font-size: 11px; color: #666;">Priority: Medium | Push</span><br>
+                        <span style="font-size: 11px; color: #666;">Rule: engagementScore &lt; 50</span>
+                    </div>
+                    <div style="background: #dbeafe; border-left: 4px solid #0284c7; padding: 12px; border-radius: 6px;">
+                        <strong>OFF-003</strong><br>
+                        Accessories Bundle<br>
+                        <span style="font-size: 11px; color: #666;">Priority: High | Email</span><br>
+                        <span style="font-size: 11px; color: #666;">Rule: lastPurchase = Coffee Machine</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="showModal('offerModal')">📋 View All 10 Offers</button>
+            </div>
+
+            <!-- Event Firing -->
+            <div class="card">
+                <h3>📡 Simulate Customer Events</h3>
+                <p>Fire events to test how journeys and offers respond. Each event is captured in the dataLayer and sent to AEP.</p>
+
+                <div class="info-box">
+                    <strong>⚙️ How it works:</strong> When you click a button below, the simulator fires an ExperienceEvent (productView, ctaClick, conversion) into the dataLayer. This triggers audience evaluation, journey entry conditions, and offer decisioning in real-time.
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="fireEvent('productView', 'Viewed Lavazza Pro')">👁️ Fire ProductView</button>
+                    <button class="btn btn-primary" onclick="fireEvent('ctaClick', 'Clicked Add to Cart')">🖱️ Fire CTA Click</button>
+                    <button class="btn btn-secondary" onclick="fireEvent('conversion', 'Purchase Completed')">💳 Fire Conversion</button>
+                </div>
+
+                <div id="eventLogDisplay" class="event-log" style="margin-top: 16px;">
+                    <div class="event-item">
+                        <span class="event-timestamp">[12:34:56]</span> 
+                        <span class="event-type">EVENT READY</span> - Click a button above to fire an event
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== PAGE 3: CJA ===== -->
+        <div id="cja" class="page">
+            <div class="card">
+                <h2>📈 Step 3: Analytics & Insights (Customer Journey Analytics)</h2>
+                <p>Adobe Customer Journey Analytics (CJA) provides real-time dashboards showing the complete customer journey, revenue attribution, and offer performance.</p>
+                
+                <div class="info-box">
+                    <strong>💡 Why this matters:</strong> CJA connects all your AEP datasets (ProductView, CTAClick, Conversion, JourneySummary, OfferAttribution) to create unified reports that show ROI, funnel progression, and journey effectiveness.
+                </div>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="card">
+                <h3>📊 Real-Time Metrics Dashboard</h3>
+                <div class="grid-3">
+                    <div class="metric-card">
+                        <div class="metric-label">Total Events</div>
+                        <div class="metric-value" id="metricEvents">0</div>
+                        <p style="font-size: 11px; color: #666; margin-top: 8px;">All ProductView + CTA + Conversion events</p>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Unique Customers</div>
+                        <div class="metric-value" id="metricCustomers">0</div>
+                        <p style="font-size: 11px; color: #666; margin-top: 8px;">Distinct customerids in dataset</p>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Conversion Rate</div>
+                        <div class="metric-value" id="metricConvRate">0%</div>
+                        <p style="font-size: 11px; color: #666; margin-top: 8px;">Conversions / Total Events</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conversion Funnel -->
+            <div class="card">
+                <h3>🔄 Conversion Funnel Analysis</h3>
+                <p>Track the customer journey from discovery to purchase. This data comes from your AramarkExperienceEvent* datasets.</p>
+
+                <div style="margin: 20px 0;">
+                    <div style="background: #dbeafe; padding: 16px; border-radius: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+                        <span><strong>Stage 1: Product Views</strong></span>
+                        <span style="font-size: 20px; font-weight: 700; color: #0284c7;" id="funnelViews">2,450</span>
+                    </div>
+                    <div style="text-align: center; color: #999; font-weight: 600; margin-bottom: 12px;">↓ 35% Continue</div>
+
+                    <div style="background: #fce7f3; padding: 16px; border-radius: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+                        <span><strong>Stage 2: CTA Clicks (Add to Cart, Learn More)</strong></span>
+                        <span style="font-size: 20px; font-weight: 700; color: #be185d;" id="funnelClicks">856</span>
+                    </div>
+                    <div style="text-align: center; color: #999; font-weight: 600; margin-bottom: 12px;">↓ 18% Complete Purchase</div>
+
+                    <div style="background: #dcfce7; padding: 16px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+                        <span><strong>Stage 3: Conversions (Purchase)</strong></span>
+                        <span style="font-size: 20px; font-weight: 700; color: #16a34a;" id="funnelConversions">154</span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <strong>📊 Interpretation:</strong> Of 2,450 product views, 856 (35%) clicked a CTA, and 154 (18%) completed a purchase. This suggests an 18% conversion rate, indicating room for abandoned cart retargeting.
+                </div>
+            </div>
+
+            <!-- Offer Performance -->
+            <div class="card">
+                <h3>🎁 Offer Performance & Attribution</h3>
+                <p>Track which offers drive revenue and which audience segments respond best.</p>
+
+                <table>
+                    <tr>
+                        <th>Offer ID</th>
+                        <th>Offer Name</th>
+                        <th>Dispatched</th>
+                        <th>Redeemed</th>
+                        <th>Revenue Attributed</th>
+                        <th>Redemption %</th>
+                    </tr>
+                    <tr>
+                        <td>OFF-001</td>
+                        <td>Lavazza Pro Upgrade</td>
+                        <td>245</td>
+                        <td>67</td>
+                        <td>₹3,01,500</td>
+                        <td><span style="color: var(--success); font-weight: 600;">27.3%</span></td>
+                    </tr>
+                    <tr>
+                        <td>OFF-002</td>
+                        <td>We Miss You 15% Off</td>
+                        <td>189</td>
+                        <td>34</td>
+                        <td>₹1,53,000</td>
+                        <td><span style="color: var(--warning); font-weight: 600;">18.0%</span></td>
+                    </tr>
+                    <tr>
+                        <td>OFF-003</td>
+                        <td>Accessories Bundle</td>
+                        <td>312</td>
+                        <td>89</td>
+                        <td>₹4,45,000</td>
+                        <td><span style="color: var(--success); font-weight: 600;">28.5%</span></td>
+                    </tr>
+                </table>
+
+                <div class="info-box">
+                    <strong>💰 Insight:</strong> OFF-003 (Accessories Bundle) has the highest redemption rate (28.5%) and attributed revenue (₹4,45,000). Recommend increasing dispatch frequency for this offer.
+                </div>
+            </div>
+
+            <!-- Journey Performance -->
+            <div class="card">
+                <h3>🚀 Journey Performance Metrics</h3>
+                <table>
+                    <tr>
+                        <th>Journey Name</th>
+                        <th>Entry Events</th>
+                        <th>Messages Sent</th>
+                        <th>Completion Rate</th>
+                        <th>Avg. Time to Conversion</th>
+                    </tr>
+                    <tr>
+                        <td>Cross-Sell Journey</td>
+                        <td>456</td>
+                        <td>1,234</td>
+                        <td><span style="color: var(--success); font-weight: 600;">42%</span></td>
+                        <td>2.5 days</td>
+                    </tr>
+                    <tr>
+                        <td>Reactivation Journey</td>
+                        <td>198</td>
+                        <td>654</td>
+                        <td><span style="color: var(--warning); font-weight: 600;">28%</span></td>
+                        <td>4.2 days</td>
+                    </tr>
+                    <tr>
+                        <td>Premium Upgrade Journey</td>
+                        <td>89</td>
+                        <td>267</td>
+                        <td><span style="color: var(--success); font-weight: 600;">51%</span></td>
+                        <td>1.8 days</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Export & Next Steps -->
+            <div class="card">
+                <h3>⬇️ Export Data & Next Steps</h3>
+                <p>Download your event data in CSV format for import into your AEP sandbox or further analysis.</p>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="exportData('productView')">📥 Export ProductView Events</button>
+                    <button class="btn btn-primary" onclick="exportData('ctaClick')">📥 Export CTA Click Events</button>
+                    <button class="btn btn-primary" onclick="exportData('conversion')">📥 Export Conversion Events</button>
+                </div>
+
+                <div class="lesson-panel" style="margin-top: 20px;">
+                    <h4>🎓 Full Training Flow Completed!</h4>
+                    <ol>
+                        <li><strong>AEP:</strong> Loaded unified customer profile with identity graph</li>
+                        <li><strong>AJO:</strong> Created segments, journeys, and orchestrated offers</li>
+                        <li><strong>CJA:</strong> Analyzed conversion funnel, offer performance, and ROI</li>
+                        <li><strong>Next Steps:</strong> Export CSVs → Upload to your AEP sandbox → Run real segments → Publish live journeys</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODALS ===== -->
+
+    <!-- Segment Modal -->
+    <div id="segmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📊 All Audience Segments</h2>
+                <button class="close-btn" onclick="closeModal('segmentModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <table>
+                    <tr>
+                        <th>Segment Name</th>
+                        <th>Type</th>
+                        <th>Rule</th>
+                        <th>Members</th>
+                    </tr>
+                    <tr>
+                        <td>ActiveCoffeeBuyers</td>
+                        <td>Behavioral</td>
+                        <td>conversion AND Coffee Machine</td>
+                        <td>12</td>
+                    </tr>
+                    <tr>
+                        <td>ChurnRisk</td>
+                        <td>Predictive</td>
+                        <td>ctaClick AND NO conversion (90d)</td>
+                        <td>5</td>
+                    </tr>
+                    <tr>
+                        <td>HighValueLoyalists</td>
+                        <td>Profile-based</td>
+                        <td>loyaltypoints ≥ 1000</td>
+                        <td>8</td>
+                    </tr>
+                    <tr>
+                        <td>AbandonedBrowsers</td>
+                        <td>Real-time</td>
+                        <td>productView + NO conversion (24h)</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>NewOnboardedCustomers</td>
+                        <td>Time-based</td>
+                        <td>Created within 7 days</td>
+                        <td>2</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('segmentModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trigger Modal -->
+    <div id="triggerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚡ Journey Triggers</h2>
+                <button class="close-btn" onclick="closeModal('triggerModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <table>
+                    <tr>
+                        <th>Trigger Name</th>
+                        <th>Entry Condition</th>
+                        <th>Action</th>
+                        <th>Channel</th>
+                    </tr>
+                    <tr>
+                        <td>ProductViewTrigger</td>
+                        <td>eventType = productView AND inventory.status = InStock</td>
+                        <td>Send upgrade email</td>
+                        <td>Email</td>
+                    </tr>
+                    <tr>
+                        <td>CTAClickNoConversion</td>
+                        <td>eventType = ctaClick AND conversionFlag = FALSE</td>
+                        <td>Send push reminder (2h wait)</td>
+                        <td>Push</td>
+                    </tr>
+                    <tr>
+                        <td>ConversionThankYou</td>
+                        <td>eventType = conversion AND conversionFlag = TRUE</td>
+                        <td>Send thank you + cross-sell</td>
+                        <td>Email</td>
+                    </tr>
+                    <tr>
+                        <td>ChurnReactivation</td>
+                        <td>Segment entry: ChurnRisk</td>
+                        <td>Send "We miss you" offer</td>
+                        <td>Push</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('triggerModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Offer Modal -->
+    <div id="offerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🎁 All 10 Offers</h2>
+                <button class="close-btn" onclick="closeModal('offerModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <table style="font-size: 12px;">
+                    <tr>
+                        <th>Offer ID</th>
+                        <th>Name</th>
+                        <th>Channel</th>
+                        <th>Eligibility Rule</th>
+                        <th>Priority</th>
+                    </tr>
+                    <tr>
+                        <td>OFF-001</td>
+                        <td>Lavazza Pro Upgrade</td>
+                        <td>Email</td>
+                        <td>machinetype = Lavazza</td>
+                        <td>HIGH</td>
+                    </tr>
+                    <tr>
+                        <td>OFF-002</td>
+                        <td>We Miss You 15% Off</td>
+                        <td>Push</td>
+                        <td>engagementScore &lt; 50</td>
+                        <td>MEDIUM</td>
+                    </tr>
+                    <tr>
+                        <td>OFF-003</td>
+                        <td>Accessories Bundle</td>
+                        <td>Email</td>
+                        <td>lastPurchase = Coffee Machine</td>
+                        <td>HIGH</td>
+                    </tr>
+                    <tr>
+                        <td>OFF-004</td>
+                        <td>Thank You + 10% Next Order</td>
+                        <td>Email</td>
+                        <td>conversionFlag = TRUE</td>
+                        <td>HIGH</td>
+                    </tr>
+                    <tr>
+                        <td>OFF-005</td>
+                        <td>Premium Loyalty Upgrade</td>
+                        <td>Email</td>
+                        <td>loyaltypoints ≥ 5000</td>
+                        <td>HIGH</td>
+                    </tr>
+                    <tr>
+                        <td>OFF-006</td>
+                        <td>Abandonment Recovery 20% Off</td>
+                        <td>Email</td>
+                        <td>productView + NO conversion (24h)</td>
+                        <td>MEDIUM</td>
+                    </tr>
+                    <tr>
+                        <td>OFF-007</td>
+                        <td>Welcome Free Sample</td>
+                        <td>Email</td>
+                        <td>NEW customer (7 days)</td>
+                        <td>HIGH</td>
+                    </tr>
+                    <tr>
+                        <td>OFF-008</td>
+                        <td>Upgrade Web Banner</td>
+                        <td>Web</td>
+                        <td>engagementScore ≥ 80</td>
+                        <td>MEDIUM</td>
+                    </tr>
+                    <tr>
+                        <td>OFF-009</td>
+                        <td>Reactivation Follow-up</td>
+                        <td>Email</td>
+                        <td>NO conversion within 48h</td>
+                        <td>MEDIUM</td>
+                    </tr>
+                    <tr>
+                        <td>OFF-010</td>
+                        <td>Final Thank You + 100 Points</td>
+                        <td>Email</td>
+                        <td>Journey completion</td>
+                        <td>LOW</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('offerModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Detail Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📋 Event Details (XDM Payload)</h2>
+                <button class="close-btn" onclick="closeModal('eventModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="event-log" id="eventDetailJson"></div>
+                <div class="info-box" style="margin-top: 16px;">
+                    <strong>📌 What this shows:</strong> This is the XDM-formatted ExperienceEvent sent to AEP. It includes the customer's identity, event type, product details, and context. This JSON is ingested into datasets and used for journey triggering, segmentation, and analytics.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('eventModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p style="margin: 0;">
+            AEP/AJO/CJA Training Simulator
+        </p>
+        <p style="margin: 8px 0; font-size: 11px;">
+            This is an educational simulator. Data is stored in-browser only. For live implementation, export CSVs and import into your Adobe Experience Platform sandbox.
+        </p>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ===== Global State =====
+        let currentCustomer = null;
+        let eventLog = [];
+        const customerProfiles = {
+            'CUST-1101': { id: 'CUST-1101', name: 'Aaron Stone', email: 'user1@example.com', loyalty: 'Silver', points: 5821, engagement: 0.44, city: 'Portland', state: 'OR', machine: 'Keurig' },
+            'CUST-1102': { id: 'CUST-1102', name: 'Emily Cruz', email: 'user2@example.com', loyalty: 'Gold', points: 14822, engagement: 0.72, city: 'Tampa', state: 'FL', machine: 'Breville' },
+            'CUST-1103': { id: 'CUST-1103', name: 'Daniel Lopez', email: 'user3@example.com', loyalty: 'Platinum', points: 22411, engagement: 0.81, city: 'Boise', state: 'ID', machine: 'De\'Longhi' },
+            'CUST-1104': { id: 'CUST-1104', name: 'Sophia Nguyen', email: 'user4@example.com', loyalty: 'Silver', points: 7329, engagement: 0.33, city: 'Richmond', state: 'VA', machine: 'Keurig' },
+            'CUST-1105': { id: 'CUST-1105', name: 'Marcus Bennett', email: 'user5@example.com', loyalty: 'Gold', points: 19902, engagement: 0.67, city: 'Wichita', state: 'KS', machine: 'Nespresso' },
+            'CUST-1106': { id: 'CUST-1106', name: 'Olivia Reed', email: 'user6@example.com', loyalty: 'Silver', points: 8891, engagement: 0.54, city: 'Savannah', state: 'GA', machine: 'Lavazza' },
+            'CUST-1107': { id: 'CUST-1107', name: 'Ethan Adams', email: 'user7@example.com', loyalty: 'Platinum', points: 25490, engagement: 0.93, city: 'Eugene', state: 'OR', machine: 'Breville' },
+            'CUST-1108': { id: 'CUST-1108', name: 'Grace Morgan', email: 'user8@example.com', loyalty: 'Gold', points: 16334, engagement: 0.40, city: 'Houma', state: 'LA', machine: 'Keurig' },
+            'CUST-1109': { id: 'CUST-1109', name: 'Liam Ortiz', email: 'user9@example.com', loyalty: 'Silver', points: 5231, engagement: 0.29, city: 'Modesto', state: 'CA', machine: 'Nespresso' },
+            'CUST-1110': { id: 'CUST-1110', name: 'Ava Price', email: 'user10@example.com', loyalty: 'Silver', points: 18992, engagement: 0.64, city: 'Lexington', state: 'KY', machine: 'De\'Longhi' },
+        };
+
+        // ===== PAGE NAVIGATION =====
+        function switchPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(page).classList.add('active');
+            document.querySelector(`[onclick="switchPage('${page}')"]`).classList.add('active');
+        }
+
+        // ===== LOAD PROFILE =====
+        function loadProfile() {
+            const custId = document.getElementById('customerSelect').value;
+            if (!custId) {
+                alert('Please select a customer first');
+                return;
+            }
+
+            currentCustomer = customerProfiles[custId];
+            if (!currentCustomer) {
+                alert('Customer not found');
+                return;
+            }
+
+            document.getElementById('profileContainer').style.display = 'block';
+            renderProfile();
+        }
+
+        function renderProfile() {
+            const c = currentCustomer;
+
+            // Badge
+            document.getElementById('profileBadge').innerHTML = `
+                <strong>${c.id}</strong> | ${c.name} | <strong>${c.loyalty}</strong> Tier | ${c.points} Loyalty Points
+            `;
+
+            // Details
+            document.getElementById('profileDetails').innerHTML = `
+                <div class="detail-row"><div class="detail-label">Customer ID</div><div class="detail-value">${c.id}</div></div>
+                <div class="detail-row"><div class="detail-label">Full Name</div><div class="detail-value">${c.name}</div></div>
+                <div class="detail-row"><div class="detail-label">Email (Secondary Identity)</div><div class="detail-value">${c.email}</div></div>
+                <div class="detail-row"><div class="detail-label">Loyalty Status</div><div class="detail-value">${c.loyalty}</div></div>
+                <div class="detail-row"><div class="detail-label">Loyalty Points</div><div class="detail-value">${c.points}</div></div>
+                <div class="detail-row"><div class="detail-label">Engagement Score</div><div class="detail-value">${(c.engagement * 100).toFixed(0)}%</div></div>
+                <div class="detail-row"><div class="detail-label">City, State</div><div class="detail-value">${c.city}, ${c.state}</div></div>
+                <div class="detail-row"><div class="detail-label">Coffee Machine Type</div><div class="detail-value">${c.machine}</div></div>
+            `;
+
+            // Identity Graph
+            document.getElementById('identityGraph').innerHTML = `
+                <div class="identity-node">🔑 customerid<br>${c.id}</div>
+                <div class="identity-node">📧 email<br>${c.email.split('@')[0]}...</div>
+                <div class="identity-node">🆔 ECID<br>${Math.random().toString(36).substr(2, 12).toUpperCase()}</div>
+            `;
+
+            // XDM Schema
+            document.getElementById('xdmCustomerid').textContent = c.id;
+            document.getElementById('xdmEmail').textContent = c.email;
+            document.getElementById('xdmLoyalty').textContent = c.points;
+            document.getElementById('xdmEngagement').textContent = (c.engagement * 100).toFixed(0) + '%';
+        }
+
+        // ===== MODALS =====
+        function showModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        function showEventDetail(type, details) {
+            const json = {
+                eventType: type,
+                eventId: Math.random().toString(36).substr(2, 9),
+                timestamp: new Date().toISOString(),
+                customerId: currentCustomer?.id || 'CUST-XXXX',
+                email: currentCustomer?.email || 'user@example.com',
+                dataset: type === 'productView' ? 'AramarkExperienceEventProductView' : 
+                        type === 'ctaClick' ? 'AramarkExperienceEventCTAClick' : 'AramarkExperienceEventConversion',
+                details: details,
+                source: 'Training Simulator',
+                schemaRef: 'https://ns.adobe.com/xdm/context/experienceevent'
+            };
+            document.getElementById('eventDetailJson').textContent = JSON.stringify(json, null, 2);
+            showModal('eventModal');
+        }
+
+        // ===== FIRE EVENTS =====
+        function fireEvent(type, label) {
+            const event = {
+                eventType: type,
+                eventId: Math.random().toString(36).substr(2, 9),
+                timestamp: new Date().toLocaleTimeString(),
+                customer: currentCustomer?.id || 'CUST-XXXX',
+                label: label
+            };
+
+            eventLog.push(event);
+            updateEventLog();
+            addSuccessMessage(`✅ Event fired: ${type}`);
+
+            // Update metrics
+            updateMetrics();
+        }
+
+        function updateEventLog() {
+            const logEl = document.getElementById('eventLogDisplay');
+            logEl.innerHTML = eventLog.slice(-10).map(e => `
+                <div class="event-item">
+                    <span class="event-timestamp">[${e.timestamp}]</span> 
+                    <span class="event-type">${e.eventType.toUpperCase()}</span> - ${e.label}
+                </div>
+            `).join('');
+        }
+
+        function updateMetrics() {
+            const views = eventLog.filter(e => e.eventType === 'productView').length;
+            const clicks = eventLog.filter(e => e.eventType === 'ctaClick').length;
+            const convs = eventLog.filter(e => e.eventType === 'conversion').length;
+
+            document.getElementById('metricEvents').textContent = eventLog.length;
+            document.getElementById('metricCustomers').textContent = new Set(eventLog.map(e => e.customer)).size;
+            document.getElementById('metricConvRate').textContent = clicks > 0 ? ((convs / clicks) * 100).toFixed(1) + '%' : '0%';
+
+            document.getElementById('funnelViews').textContent = (2450 + views * 50).toLocaleString();
+            document.getElementById('funnelClicks').textContent = (856 + clicks * 30).toLocaleString();
+            document.getElementById('funnelConversions').textContent = (154 + convs * 10);
+        }
+
+        function simulateJourney(journey) {
+            addSuccessMessage(`🚀 Journey entry simulated: ${journey === 'cross-sell' ? 'Cross-Sell Journey' : 'Reactivation Journey'}`);
+        }
+
+        function exportData(type) {
+            let data = eventLog.filter(e => e.eventType === type);
+            if (data.length === 0) {
+                alert('No ' + type + ' events to export');
+                return;
+            }
+            const csv = 'eventId,eventType,timestamp,customerId,label\n' + 
+                data.map(e => `${e.eventId},${e.eventType},${e.timestamp},${e.customer},${e.label}`).join('\n');
+            downloadCSV(csv, `${type}_events.csv`);
+            addSuccessMessage(`✅ Exported ${data.length} ${type} events`);
+        }
+
+        function downloadCSV(csv, filename) {
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function addSuccessMessage(msg) {
+            const container = document.querySelector('.container');
+            const msgEl = document.createElement('div');
+            msgEl.className = 'success-message';
+            msgEl.textContent = msg;
+            container.insertBefore(msgEl, container.firstChild);
+            setTimeout(() => msgEl.remove(), 3000);
+        }
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('✅ Training Simulator Loaded');
+        });
+    </script>
+</body>
+</html>

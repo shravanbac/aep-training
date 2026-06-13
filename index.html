@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<script src="https://assets.adobedtm.com/e1761e0ccef8/e993f411bb55/launch-9534f01d9fbe-development.min.js" async></script>
+	<script src="https://assets.adobedtm.com/e1761e0ccef8/8526190f4ca2/launch-ec82dcbe51e3-development.min.js" async></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aramark — AJO Data Layer Examples (PLPs + PDPs)</title>
+  <style>
+    body{font-family:Inter,system-ui,Arial;margin:0;padding:0;background:#f7f7f8;color:#111}
+    header{background:#0a5a96;color:#fff;padding:18px 24px}
+    .container{max-width:1100px;margin:20px auto;padding:0 18px}
+    .row{display:flex;gap:16px;flex-wrap:wrap}
+    .card{background:#fff;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.06);padding:14px;flex:1 1 300px}
+    .product-image{height:160px;background:#e9eef3;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#567}
+    nav a{color:#fff;margin-right:12px;text-decoration:none}
+    .btn{display:inline-block;padding:8px 12px;border-radius:6px;text-decoration:none;background:#0a5a96;color:#fff}
+    .muted{color:#666;font-size:13px}
+    pre.small{font-size:12px;background:#0f1720;color:#e6eef7;padding:12px;border-radius:6px;overflow:auto}
+    footer{padding:20px;text-align:center;color:#666}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <strong>Aramark — Break Space Equipment</strong>
+      <nav style="float:right">
+        <a href="#plp1">PLP: Coffee</a>
+        <a href="#plp2">PLP: Water & Ice</a>
+        <a href="#plp3">PLP: ColdSnap</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Purpose</h2>
+    <p class="muted">This single-file demo contains 3 PLP sections and 3 PDP (product) examples and includes an Adobe Journey Optimizer (AJO) compatible data layer. Use it to test ExperienceEvent_ProductView, ExperienceEvent_CTA_Click and ExperienceEvent_Conversion events and the segment/trigger/action JSON that maps to them.</p>
+
+    <section id="dataLayer-def" class="card">
+      <h3>Global AJO-friendly dataLayer</h3>
+      <p class="muted">A single global array named <code>dataLayer</code> and helper functions push typed events. Replace these pushes with your Experience Events forwarder to AEP / AJO (e.g., Target or SDK).</p>
+      <pre class="small">// dataLayer example included in the page — see the Scripts section for full code</pre>
+    </section>
+
+    <section id="plp1" class="card">
+      <h3>PLP 1 — Coffee Brewers</h3>
+      <div class="row">
+        <article class="card">
+          <div class="product-image">Lavazza Pro</div>
+          <h4>Lavazza Pro — Pod Espresso</h4>
+          <p class="muted">Category: Coffee Machine — Price: ₹45,000</p>
+          <div>
+            <a class="btn" data-product-id="p-001" data-action="view" href="#pdp1">View Product</a>
+            <a class="btn" data-product-id="p-001" data-action="ctaClick" data-cta-label="Add to Cart">Add to Cart</a>
+            <a class="btn" data-product-id="p-001" data-action="ctaClick" data-cta-label="Learn More">Learn More</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="product-image">BeanMaster 2000</div>
+          <h4>BeanMaster 2000</h4>
+          <p class="muted">Category: Coffee Machine — Price: ₹18,500</p>
+          <div>
+            <a class="btn" data-product-id="p-002" data-action="view" href="#pdp2">View Product</a>
+            <a class="btn" data-product-id="p-002" data-action="ctaClick" data-cta-label="Add to Cart">Add to Cart</a>
+            <a class="btn" data-product-id="p-002" data-action="ctaClick" data-cta-label="Learn More">Learn More</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="product-image">BaristaLite</div>
+          <h4>BaristaLite — Compact</h4>
+          <p class="muted">Category: Coffee Machine — Price: ₹9,999</p>
+          <div>
+            <a class="btn" data-product-id="p-003" data-action="view" href="#pdp3">View Product</a>
+            <a class="btn" data-product-id="p-003" data-action="ctaClick" data-cta-label="Add to Cart">Add to Cart</a>
+            <a class="btn" data-product-id="p-003" data-action="ctaClick" data-cta-label="Learn More">Learn More</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="plp2" class="card">
+      <h3>PLP 2 — Water & Ice</h3>
+      <div class="row">
+        <article class="card"><div class="product-image">AquaSpark</div><h4>AquaSpark Dispenser</h4><p class="muted">Category: Water Dispenser — Price: ₹28,000</p><div><a class="btn" data-product-id="p-101" data-action="view" href="#pdp1">View</a><a class="btn" data-product-id="p-101" data-action="ctaClick" data-cta-label="Add to Cart">Add to Cart</a></div></article>
+        <article class="card"><div class="product-image">IceMax</div><h4>IceMax Countertop</h4><p class="muted">Category: Ice Machine — Price: ₹42,000</p><div><a class="btn" data-product-id="p-102" data-action="view" href="#pdp2">View</a><a class="btn" data-product-id="p-102" data-action="ctaClick" data-cta-label="Add to Cart">Add to Cart</a></div></article>
+        <article class="card"><div class="product-image">Sparkle</div><h4>Sparkle — Sparkling Water</h4><p class="muted">Category: Dispenser — Price: ₹16,800</p><div><a class="btn" data-product-id="p-103" data-action="view" href="#pdp3">View</a><a class="btn" data-product-id="p-103" data-action="ctaClick" data-cta-label="Learn More">Learn More</a></div></article>
+      </div>
+    </section>
+
+    <section id="plp3" class="card">
+      <h3>PLP 3 — ColdSnap® Frozen Treats</h3>
+      <div class="row">
+        <article class="card"><div class="product-image">ColdSnap Mini</div><h4>ColdSnap Mini</h4><p class="muted">Category: Frozen Treats — Price: ₹55,000</p><div><a class="btn" data-product-id="p-201" data-action="view">View</a><a class="btn" data-product-id="p-201" data-action="ctaClick" data-cta-label="Add to Cart">Add to Cart</a></div></article>
+        <article class="card"><div class="product-image">ColdSnap Pro</div><h4>ColdSnap Pro</h4><p class="muted">Category: Frozen Treats — Price: ₹95,000</p><div><a class="btn" data-product-id="p-202" data-action="view">View</a><a class="btn" data-product-id="p-202" data-action="ctaClick" data-cta-label="Learn More">Learn More</a></div></article>
+        <article class="card"><div class="product-image">ColdSnap To Go</div><h4>ColdSnap To Go</h4><p class="muted">Category: Frozen Treats — Price: ₹29,900</p><div><a class="btn" data-product-id="p-203" data-action="view">View</a><a class="btn" data-product-id="p-203" data-action="ctaClick" data-cta-label="Add to Cart">Add to Cart</a></div></article>
+      </div>
+    </section>
+
+    <section id="pdp-examples" class="card">
+      <h3>Example PDPs (product detail) — Click View to simulate)</h3>
+      <p class="muted">The page pushes structured productView events when you click a "View" button and pushes ctaClick for Add to Cart / Learn More. Conversion can be simulated using the <code>Buy Now</code> button from the console controls.</p>
+      <div>
+        <button id="simulateConversion" class="btn">Simulate Conversion (Buy Now) for last viewed product</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Segments — Triggers — Actions (JSON mapping)</h3>
+      <p class="muted">Included as JS objects so the front-end AJO decisioning / test harness can evaluate local segmentation logic for testing before backend wiring.</p>
+      <pre class="small" id="mappings">(see scripts below)</pre>
+    </section>
+
+    <section class="card">
+      <h3>How to use</h3>
+      <ol>
+        <li>Open the file in a browser (local file is fine for testing).</li>
+        <li>Click View on any product to push a <code>ExperienceEvent_ProductView</code> to the <code>dataLayer</code>.</li>
+        <li>Click Add to Cart / Learn More to push <code>ExperienceEvent_CTA_Click</code>.</li>
+        <li>Click <em>Simulate Conversion</em> to push a <code>conversion</code> event for the last viewed product.</li>
+        <li>Replace <code>console.log</code> in the script with your AEP forwarder or Adobe Web SDK call to send events to the cloud.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2025 Aramark Corporation — AJO Data Layer demo
+  </footer>
+
+  <script>
+    // ---------- Global dataLayer ----------
+    window.dataLayer = window.dataLayer || [];
+
+    // helper: push typed event into dataLayer
+    function pushEvent(event) {
+      event.timestamp = new Date().toISOString();
+      window.dataLayer.push(event);
+      console.log('DL PUSH:', event);
+      // TODO: Replace this console.log with call to AEP Web SDK or server endpoint
+    }
+
+    // store last viewed product for conversion simulation
+    let lastViewedProduct = null;
+
+    // Product metadata registry (example)
+    const PRODUCTS = {
+      'p-001': {id:'p-001', name:'Lavazza Pro', category:'Coffee Machine', price:45000, currency:'INR', inventory:'InStock'},
+      'p-002': {id:'p-002', name:'BeanMaster 2000', category:'Coffee Machine', price:18500, currency:'INR', inventory:'InStock'},
+      'p-003': {id:'p-003', name:'BaristaLite', category:'Coffee Machine', price:9999, currency:'INR', inventory:'LowStock'},
+      'p-101': {id:'p-101', name:'AquaSpark', category:'Water Dispenser', price:28000, currency:'INR', inventory:'InStock'},
+      'p-102': {id:'p-102', name:'IceMax', category:'Ice Machine', price:42000, currency:'INR', inventory:'InStock'},
+      'p-103': {id:'p-103', name:'Sparkle', category:'Dispenser', price:16800, currency:'INR', inventory:'InStock'},
+      'p-201': {id:'p-201', name:'ColdSnap Mini', category:'Frozen Treats', price:55000, currency:'INR', inventory:'InStock'},
+      'p-202': {id:'p-202', name:'ColdSnap Pro', category:'Frozen Treats', price:95000, currency:'INR', inventory:'PreOrder'},
+      'p-203': {id:'p-203', name:'ColdSnap To Go', category:'Frozen Treats', price:29900, currency:'INR', inventory:'InStock'}
+    };
+
+    // ---------- Event pushers ----------
+    function pushProductView(productId) {
+      const p = PRODUCTS[productId];
+      if(!p) return;
+      lastViewedProduct = p;
+      pushEvent({
+        eventType: 'productView',
+        dataset: 'Aramark_ExperienceEvent_ProductView',
+        product: p,
+        page: {type:'productDetail', url:location.href}
+      });
+    }
+
+    function pushCTAClick(productId, ctaLabel, channel) {
+      const p = PRODUCTS[productId] || null;
+      pushEvent({
+        eventType: 'ctaClick',
+        dataset: 'Aramark_ExperienceEvent_CTA_Click',
+        product: p,
+        ctaLabel: ctaLabel,
+        channel: channel || detectChannel(),
+        conversionFlag: false
+      });
+    }
+
+    function pushConversion(product, orderId){
+      const order = {orderId: orderId || ('ORDER-' + Math.floor(Math.random()*90000+10000)), orderValue: product.price, currency: product.currency, items:[{productId:product.id, quantity:1, price:product.price}]};
+      pushEvent({
+        eventType: 'conversion',
+        dataset: 'Aramark_ExperienceEvent_Conversion',
+        product: product,
+        conversionFlag: true,
+        order: order
+      });
+    }
+
+    function detectChannel(){
+      // naive channel detection for demo
+      if(/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) return 'Mobile App';
+      return 'Website';
+    }
+
+    // attach click handlers for controls
+    document.body.addEventListener('click', function(e){
+      const t = e.target.closest('[data-action]');
+      if(!t) return;
+      const action = t.getAttribute('data-action');
+      const pid = t.getAttribute('data-product-id');
+      const ctaLabel = t.getAttribute('data-cta-label');
+
+      if(action === 'view'){
+        // simulate navigating to PDP and push productView
+        pushProductView(pid);
+        alert('Pushed productView for ' + pid + ' (check console)');
+        e.preventDefault();
+        return;
+      }
+
+      if(action === 'ctaClick'){
+        pushCTAClick(pid, ctaLabel || 'CTA', detectChannel());
+        alert('Pushed ctaClick:\nproduct='+pid+'\ncta='+ctaLabel+'\nchannel='+detectChannel());
+        e.preventDefault();
+        return;
+      }
+    });
+
+    // simulate conversion button
+    document.getElementById('simulateConversion').addEventListener('click', function(){
+      if(!lastViewedProduct){ alert('No product viewed yet. Click "View" on any product first.'); return; }
+      pushConversion(lastViewedProduct);
+      alert('Simulated conversion for ' + lastViewedProduct.id + ' (check console)');
+    });
+
+    // ---------- Segments / Triggers / Actions (client-side test harness) ----------
+    const SEGMENTS = [
+      {SegmentName:'Active_Coffee_Buyers', SegmentType:'Behavioral', SourceDataset:'ExperienceEvent_Conversion', PrimaryCriteria:"eventType = 'conversion'"},
+      {SegmentName:'Churn_Risk', SegmentType:'Predictive', SourceDataset:'ExperienceEvent_CTA_Click', PrimaryCriteria:"eventType = 'ctaClick' AND conversionFlag = FALSE"},
+      {SegmentName:'Cross_Sell_Accessory', SegmentType:'Behavioral', SourceDataset:'ExperienceEvent_Conversion', PrimaryCriteria:"productCategory = 'Coffee Machine'"},
+      {SegmentName:'High_Value_Loyalists', SegmentType:'Profile', SourceDataset:'Customer_Profile', PrimaryCriteria:'loyalty_points > 1000'},
+      {SegmentName:'Abandoned_Browsers', SegmentType:'Real-Time', SourceDataset:'ExperienceEvent_ProductView', PrimaryCriteria:"eventType = 'productView'"},
+      {SegmentName:'New_Onboarded_Customers', SegmentType:'Profile', SourceDataset:'Customer_Profile', PrimaryCriteria:"membership_status = 'active'"},
+      {SegmentName:'Reactivation_Targets', SegmentType:'Behavioral', SourceDataset:'ExperienceEvent_CTA_Click', PrimaryCriteria:"conversionFlag = FALSE"},
+      {SegmentName:'Coffee_Machine_Upgrade_Intenders', SegmentType:'Predictive', SourceDataset:'ExperienceEvent_ProductView', PrimaryCriteria:"product.category = 'Coffee Machine'"}
+    ];
+
+    const TRIGGERS = [
+      {TriggerName:'Product_View_Trigger', EntryCondition:"eventType = 'productView'", EventType:'productView', ConditionExpression:"inventory.status = 'InStock'"},
+      {TriggerName:'CTA_Click_No_Conversion', EntryCondition:"eventType = 'ctaClick'", EventType:'ctaClick', ConditionExpression:"conversionFlag = FALSE"},
+      {TriggerName:'Conversion_Thank_You', EntryCondition:"eventType = 'conversion'", EventType:'conversion', ConditionExpression:"conversionFlag = TRUE"},
+      {TriggerName:'Churn_Reactivation', EntryCondition:'segmentEntry', EventType:'behavior', ConditionExpression:"Segment = 'Churn_Risk'"},
+      {TriggerName:'High_Value_Loyalists_Offer', EntryCondition:'segmentEntry', EventType:'profile', ConditionExpression:"Segment = 'High_Value_Loyalists'"},
+      {TriggerName:'Abandoned_Browse_Trigger', EntryCondition:"eventType = 'productView'", EventType:'productView', ConditionExpression:"NOT EXISTS (conversion within 24h)"},
+      {TriggerName:'New_Onboarding_Trigger', EntryCondition:'segmentEntry', EventType:'profile', ConditionExpression:"Segment = 'New_Onboarded_Customers'"},
+      {TriggerName:'Upgrade_Intender_Trigger', EntryCondition:"eventType = 'productView'", EventType:'productView', ConditionExpression:"engagementScore > 80 AND product.category = 'Coffee Machine'"}
+    ];
+
+    const ACTIONS = [
+      {ActionName:'Upgrade_Email_Action', ActionType:'Message', Channel:'Email', TemplateType:'Marketing'},
+      {ActionName:'Reactivation_Push_Action', ActionType:'Message', Channel:'Push', TemplateType:'Transactional'},
+      {ActionName:'CrossSell_Email_Action', ActionType:'Message', Channel:'Email', TemplateType:'Marketing'},
+      {ActionName:'ThankYou_Email_Action', ActionType:'Message', Channel:'Email', TemplateType:'Transactional'},
+      {ActionName:'Premium_Upgrade_Action', ActionType:'Message', Channel:'Email', TemplateType:'Marketing'},
+      {ActionName:'Abandonment_Reminder_Action', ActionType:'Message', Channel:'Email', TemplateType:'Transactional'},
+      {ActionName:'Welcome_Email_Action', ActionType:'Message', Channel:'Email', TemplateType:'Transactional'},
+      {ActionName:'Upgrade_Web_Banner_Action', ActionType:'Onsite', Channel:'Web', TemplateType:'Dynamic'}
+    ];
+
+    const OFFERS = [
+      {OfferID:'OFF-001', OfferName:'Lavazza Pro Upgrade', OfferCategory:'Coffee Machines', Channel:'Email'},
+      {OfferID:'OFF-002', OfferName:'We Miss You Push', OfferCategory:'Reactivation', Channel:'Push'},
+      {OfferID:'OFF-003', OfferName:'Accessories 20% Off', OfferCategory:'Accessories', Channel:'Email'},
+      {OfferID:'OFF-006', OfferName:'Abandonment Reminder', OfferCategory:'Browse Recovery', Channel:'Email'}
+    ];
+
+    // CJA Metrics mapping (small excerpt) — can be exported to CSV if needed
+    const CJA_METRICS = [
+      {DatasetName:'ExperienceEvent_Conversion', MetricName:'Conversions', MetricType:'Count', CalculationLogic:"COUNT(eventType = 'conversion')"},
+      {DatasetName:'ExperienceEvent_Conversion', MetricName:'Revenue', MetricType:'Sum', CalculationLogic:"SUM(order.orderValue)"},
+      {DatasetName:'ExperienceEvent_CTA_Click', MetricName:'CTA_Clicks', MetricType:'Count', CalculationLogic:"COUNT(eventType = 'ctaClick')"},
+      {DatasetName:'ExperienceEvent_ProductView', MetricName:'Product_Views', MetricType:'Count', CalculationLogic:"COUNT(eventType = 'productView')"}
+    ];
+
+    // print mappings area
+    document.getElementById('mappings').textContent = JSON.stringify({SEGMENTS,TRIGGERS,ACTIONS,OFFERS,CJA_METRICS}, null, 2);
+
+    // Optional: simple client-side rule evaluator for demo (very naive)
+    function evaluateTriggersForEvent(event){
+      // returns list of matching triggers names
+      return TRIGGERS.filter(t => {
+        try{
+          if(t.EventType !== event.eventType && t.EventType !== 'productView' && t.EventType !== 'ctaClick' && t.EventType !== 'conversion') return false;
+          // naive evaluation: check include of string in JSON
+          return JSON.stringify(event).includes(t.EntryCondition.replace("eventType = ", '').replace(/'/g,'').replace(/"/g,'').trim());
+        } catch(e){ return false; }
+      }).map(t=>t.TriggerName);
+    }
+
+    // Hook into every dataLayer push to evaluate triggers (demo only)
+    (function(){
+      const originalPush = window.dataLayer.push;
+      window.dataLayer.push = function(){
+        const args = Array.from(arguments);
+        const res = originalPush.apply(window.dataLayer, args);
+        // evaluate triggers for the latest pushed object
+        const ev = args[0];
+        if(ev && ev.eventType){
+          const matches = evaluateTriggersForEvent(ev);
+          if(matches.length) console.log('MATCHING TRIGGERS:', matches);
+        }
+        return res;
+      };
+    })();
+
+  </script>
+</body>
+</html>
