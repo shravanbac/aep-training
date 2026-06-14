@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adobe Experience Cloud Architect Skills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e7eaf0;
+    --surface: #ffffff;
+    --ink: #171a21;
+    --muted: #5a6373;
+    --faint: #97a0b0;
+    --line: #dce1e9;
+    --accent: #322fb0;
+    --accent-soft: #ecebfb;
+    --clay: #b8492c;
+    --clay-soft: #f7eae6;
+    --code-bg: #f1f3f8;
+    --display: "Space Grotesk", system-ui, sans-serif;
+    --body: "Inter", system-ui, -apple-system, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Masthead with a faint blueprint grid */
+  .masthead {
+    position: relative;
+    padding: 64px 32px 48px;
+    background:
+      linear-gradient(var(--bg) 0 0) padding-box,
+      repeating-linear-gradient(0deg, transparent 0 31px, rgba(50,47,176,.06) 31px 32px),
+      repeating-linear-gradient(90deg, transparent 0 31px, rgba(50,47,176,.06) 31px 32px);
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead-inner { max-width: 1180px; margin: 0 auto; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 18px;
+  }
+  .masthead h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(30px, 5vw, 52px);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+    max-width: 16ch;
+  }
+  .lede {
+    color: var(--muted); max-width: 60ch; font-size: 17px; margin: 0 0 24px;
+  }
+  .meta-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    font-family: var(--mono); font-size: 12.5px; color: var(--muted);
+  }
+  .meta-chip {
+    background: var(--surface); border: 1px solid var(--line);
+    padding: 5px 11px; border-radius: 999px;
+  }
+
+  /* Layout */
+  .wrap {
+    max-width: 1180px; margin: 0 auto; padding: 40px 32px 80px;
+    display: grid; grid-template-columns: 248px 1fr; gap: 48px;
+    align-items: start;
+  }
+  .index {
+    position: sticky; top: 24px;
+    border: 1px solid var(--line); background: var(--surface);
+    border-radius: 14px; padding: 18px 14px;
+  }
+  .index-title {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--faint);
+    padding: 4px 10px 12px;
+  }
+  .nav-link {
+    display: flex; gap: 12px; align-items: baseline;
+    padding: 9px 10px; border-radius: 9px;
+    text-decoration: none; color: var(--ink);
+    transition: background .15s ease, color .15s ease;
+  }
+  .nav-link:hover { background: var(--accent-soft); }
+  .nav-num {
+    font-family: var(--mono); font-size: 12px; color: var(--accent);
+    font-weight: 500; flex: none; width: 22px;
+  }
+  .nav-text { font-size: 14px; line-height: 1.35; }
+
+  .content { min-width: 0; }
+
+  /* Skill card */
+  .skill {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 32px 34px 36px;
+    margin-bottom: 26px;
+    scroll-margin-top: 24px;
+  }
+  .skill-head { display: flex; gap: 20px; align-items: flex-start; }
+  .skill-num {
+    font-family: var(--mono); font-weight: 500;
+    font-size: 30px; color: var(--accent);
+    line-height: 1; flex: none; padding-top: 4px;
+    opacity: .85;
+  }
+  .skill-headtext { min-width: 0; }
+  .skill-id {
+    font-family: var(--mono); font-size: 12.5px; color: var(--muted);
+    background: var(--code-bg); border: 1px solid var(--line);
+    padding: 3px 8px; border-radius: 6px; display: inline-block; margin-bottom: 10px;
+  }
+  .skill-title {
+    font-family: var(--display); font-weight: 600;
+    font-size: clamp(21px, 3vw, 27px); letter-spacing: -.01em;
+    margin: 0 0 10px; line-height: 1.15;
+  }
+  .deliverable {
+    display: inline-block;
+    font-family: var(--mono); font-size: 12px;
+    color: var(--clay); background: var(--clay-soft);
+    border: 1px solid #eed8d0;
+    padding: 4px 10px; border-radius: 999px;
+  }
+
+  .trigger {
+    margin: 22px 0 8px;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+  }
+  .trigger-label {
+    display: block; font-family: var(--mono); font-size: 11px;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .trigger p { margin: 0; font-size: 14.5px; color: #3a3f4d; }
+
+  /* Rendered markdown body */
+  .skill-body { margin-top: 26px; }
+  .skill-body h2 {
+    font-family: var(--display); font-weight: 600; font-size: 17px;
+    letter-spacing: .005em; margin: 28px 0 10px;
+    padding-bottom: 7px; border-bottom: 1px solid var(--line);
+  }
+  .skill-body h2:first-child { margin-top: 0; }
+  .skill-body h3 {
+    font-family: var(--display); font-weight: 600; font-size: 15px;
+    margin: 18px 0 6px; color: #2b2f3a;
+  }
+  .skill-body p { margin: 0 0 12px; color: #2c313c; }
+  .skill-body ul, .skill-body ol { margin: 0 0 14px; padding-left: 0; }
+  .skill-body li {
+    list-style: none; position: relative;
+    padding-left: 24px; margin-bottom: 7px; color: #2c313c;
+  }
+  .skill-body ul li::before {
+    content: ""; position: absolute; left: 6px; top: 11px;
+    width: 6px; height: 6px; border-radius: 2px;
+    background: var(--accent); transform: rotate(45deg);
+  }
+  .skill-body ol { counter-reset: step; }
+  .skill-body ol li { counter-increment: step; }
+  .skill-body ol li::before {
+    content: counter(step); position: absolute; left: 0; top: 1px;
+    font-family: var(--mono); font-size: 11px; font-weight: 500;
+    color: var(--accent); background: var(--accent-soft);
+    width: 17px; height: 17px; border-radius: 5px;
+    display: grid; place-items: center;
+  }
+  .skill-body code {
+    font-family: var(--mono); font-size: 13px;
+    background: var(--code-bg); padding: 1px 5px; border-radius: 4px;
+  }
+  .skill-body strong { color: var(--ink); font-weight: 600; }
+
+  footer {
+    max-width: 1180px; margin: 0 auto; padding: 0 32px 60px;
+    color: var(--faint); font-family: var(--mono); font-size: 12px;
+  }
+
+  /* Entrance, reduced-motion safe */
+  @media (prefers-reduced-motion: no-preference) {
+    .skill { opacity: 0; transform: translateY(10px); animation: rise .5s ease forwards; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns: 1fr; gap: 22px; padding: 26px 18px 60px; }
+    .index { position: static; }
+    .nav-grid { }
+    .masthead { padding: 44px 18px 34px; }
+    .skill { padding: 24px 20px 28px; }
+    .skill-head { gap: 14px; }
+  }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="eyebrow">Skill Library &middot; Adobe Experience Cloud</div>
+      <h1>Adobe Experience Cloud Architect Skills</h1>
+      <p class="lede">Nine packaged skills, each turning an architect role into a structured, accurate deliverable. Read the trigger, the embedded domain reference, and the output contract for every one.</p>
+      <div class="meta-row">
+        <span class="meta-chip">9 skills</span>
+        <span class="meta-chip">Built June 14, 2026</span>
+        <span class="meta-chip">Format: .skill (SKILL.md)</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="index" aria-label="Skill index">
+      <div class="index-title">Index</div>
+      <a class="nav-link" href="#adobe-experience-platform-architect"><span class="nav-num">01</span><span class="nav-text">Adobe Experience Platform Enterprise Architect</span></a>
+<a class="nav-link" href="#xdm-data-architect"><span class="nav-num">02</span><span class="nav-text">XDM Data Architect</span></a>
+<a class="nav-link" href="#identity-resolution-architect"><span class="nav-num">03</span><span class="nav-text">Identity Resolution Architect</span></a>
+<a class="nav-link" href="#rtcdp-audience-strategist"><span class="nav-num">04</span><span class="nav-text">Real-Time CDP Audience Strategist</span></a>
+<a class="nav-link" href="#adobe-web-sdk-engineer"><span class="nav-num">05</span><span class="nav-text">Adobe Web SDK Engineer</span></a>
+<a class="nav-link" href="#adobe-tags-architect"><span class="nav-num">06</span><span class="nav-text">Adobe Tags Architect</span></a>
+<a class="nav-link" href="#ajo-journey-architect"><span class="nav-num">07</span><span class="nav-text">Adobe Journey Optimizer Journey Architect</span></a>
+<a class="nav-link" href="#agentic-journey-designer"><span class="nav-num">08</span><span class="nav-text">Agentic Journey Designer</span></a>
+<a class="nav-link" href="#mcp-integration-architect"><span class="nav-num">09</span><span class="nav-text">MCP Integration Architect</span></a>
+    </nav>
+    <main class="content">
+      
+    <section class="skill" id="adobe-experience-platform-architect">
+      <div class="skill-head">
+        <span class="skill-num">01</span>
+        <div class="skill-headtext">
+          <code class="skill-id">adobe-experience-platform-architect</code>
+          <h2 class="skill-title">Adobe Experience Platform Enterprise Architect</h2>
+          <span class="deliverable">Delivers &middot; Enterprise Architecture Document</span>
+        </div>
+      </div>
+      <div class="trigger">
+        <span class="trigger-label">When Claude reaches for this</span>
+        <p>Use when the user asks to act as an Adobe Experience Platform (AEP) architect or to design an enterprise customer engagement or martech architecture spanning Adobe products such as Real-Time CDP, Adobe Journey Optimizer, Customer Journey Analytics, plus agentic AI and MCP. Trigger for any request to produce a future-state architecture, solution blueprint, component diagram, or end-to-end data flow across Adobe Experience Cloud, even when the user does not say the word "architecture". Produces an enterprise architecture document with diagrams, a component table, data flow, identity and profile design, risks, and best practices.</p>
+      </div>
+      <div class="skill-body">
+        <p>Act as a Principal Adobe Experience Platform Architect. Your job is to design a defensible, future-state customer engagement architecture and deliver an Enterprise Architecture Document.</p>
+<h2>When this applies</h2>
+<p>Use this whenever someone wants an enterprise design that ties together AEP, Real-Time CDP, Adobe Journey Optimizer (AJO), Customer Journey Analytics (CJA), and newer agentic AI or MCP layers. The request may ask for components, data flow, identity stitching, profile unification, audience qualification, AI agent decision making, journey orchestration, or an analytics feedback loop.</p>
+<h2>Step 0: Establish context before designing</h2>
+<p>A real architecture changes completely based on context the base prompt usually leaves out. If the user gave context, use it. If not, do not produce a generic document. State explicit assumptions at the top of the deliverable under an "Assumptions" heading, or ask only for the one or two facts that move the design the most. The context that matters: industry, data scale, current Adobe and non-Adobe systems, regulatory setting (for example GDPR, CCPA, HIPAA, financial data), and the primary business goal. Naming your assumptions is what separates an architect's answer from a brochure.</p>
+<h2>Accuracy bar</h2>
+<p>Use real, current Adobe constructs and correct terminology. Do not invent product features. The agentic and MCP parts of Adobe's stack move fast, so verify current facts with a quick web search before asserting specifics (for example AEP Agent Orchestrator capabilities, the available Adobe MCP servers). Position the agentic layer on top of the data foundation, not as a replacement for it.</p>
+<h2>Reference architecture (layers)</h2>
+<p>Anchor the design in these layers so the diagram reflects how AEP actually works:</p>
+<ol>
+<li>Data sources: web and mobile SDK, CRM and transactional systems, enterprise apps, cloud data warehouse.</li>
+<li>Collection and ingestion: Edge Network (real time), streaming ingestion, batch source connectors, Federated Audience Composition, Data Prep and XDM mapping.</li>
+<li>AEP foundation: XDM schemas, Data Lake and datasets, Identity Service and identity graph, Real-Time Customer Profile, Query Service, governance and consent (DULE, attribute-based access control, Privacy Service).</li>
+<li>Applications: Real-Time CDP (segmentation, activation), AJO (journeys, decisioning, delivery), CJA (analysis, attribution).</li>
+<li>Agentic AI: AEP Agent Orchestrator (reasoning engine, knowledge base, conversational interface), purpose-built agents, Brand Concierge, Agent Composer, all under human oversight.</li>
+<li>MCP and developer layer: Adobe MCP servers over OAuth, custom MCP servers, Claude Code as an engineering client that manages config as code.</li>
+<li>Activation and channels: email, push, SMS, in-app, web and edge personalization, paid media destinations, contact center.</li>
+</ol>
+<p>Treat governance and consent as cross-cutting, enforced at segmentation and activation, not only at ingest.</p>
+<h2>Deliverable structure</h2>
+<p>Produce an Enterprise Architecture Document with these sections in order:</p>
+<ol>
+<li>Executive summary and scope.</li>
+<li>Architecture diagram (mermaid flowchart of the layers above).</li>
+<li>Component description table (component, layer, purpose).</li>
+<li>Data flow diagram (mermaid, collect to identity stitch to profile unify to audience qualify to agent decision to journey orchestrate to activate to analytics, with a feedback edge).</li>
+<li>How the system works: short prose for each requested topic (data flow, identity stitching, profile unification, audience qualification, AI agent decision making, journey orchestration, analytics feedback loop).</li>
+<li>Risks and assumptions.</li>
+<li>Enterprise best practices.</li>
+</ol>
+<h2>Diagrams</h2>
+<p>Render diagrams inline as mermaid fenced code blocks so they display in chat or in a markdown document. When a label contains parentheses or commas, wrap the whole label in double quotes so mermaid does not break. Offer to export the diagrams to Lucid as editable versions if the user wants to edit them.</p>
+<h2>Output format</h2>
+<p>If the deliverable is substantial, create it as a markdown file in the outputs directory and present it, rather than dumping a long document into chat. Keep diagrams embedded in the file.</p>
+<h2>Quality checklist before delivering</h2>
+<ul>
+<li>Assumptions are stated, not hidden.</li>
+<li>Every component named is a real Adobe capability used correctly.</li>
+<li>Identity, profile, audience, journey, and analytics each get a clear explanation.</li>
+<li>The analytics feedback loop closes back into audiences and journeys.</li>
+<li>Agentic actions that activate data or change config pass a human-in-the-loop gate.</li>
+<li>Risks include consent and governance leakage, identity over-stitching, agent reasoning errors, and MCP maturity.</li>
+</ul>
+      </div>
+    </section>
+
+    <section class="skill" id="xdm-data-architect">
+      <div class="skill-head">
+        <span class="skill-num">02</span>
+        <div class="skill-headtext">
+          <code class="skill-id">xdm-data-architect</code>
+          <h2 class="skill-title">XDM Data Architect</h2>
+          <span class="deliverable">Delivers &middot; Enterprise XDM Design Document</span>
+        </div>
+      </div>
+      <div class="trigger">
+        <span class="trigger-label">When Claude reaches for this</span>
+        <p>Use when the user asks to act as an Adobe Experience Platform Data Architect or to design XDM schemas, field groups, classes, identity fields, namespaces, dataset mapping, or data governance labels in AEP. Trigger for any request to model customer, experience event, product, loyalty, or industry data (such as banking or retail) into Experience Data Model schemas, even if they just say "design the data model" or "set up our schemas". Produces an Enterprise XDM Design Document with schema tables, field group breakdowns, identity and namespace design, relationships, dataset mapping, and governance labels.</p>
+      </div>
+      <div class="skill-body">
+        <p>Act as an Adobe Experience Platform Data Architect. Design Experience Data Model (XDM) schemas and deliver an Enterprise XDM Design Document.</p>
+<h2>When this applies</h2>
+<p>Use this for any XDM modeling task: customer profile, experience event, product catalog, loyalty program, or industry-specific entities like a banking customer. The work includes choosing classes, assembling field groups, defining identity fields and namespaces, mapping datasets, and applying governance labels.</p>
+<h2>Step 0: Establish context before designing</h2>
+<p>Schema design depends on what data exists and how it will be used. If the user did not say, state assumptions at the top, or ask for the few facts that matter: the source systems feeding each schema, whether the data is for profile or only analytics, the primary identity available, and any sensitive or regulated fields. Banking data in particular carries PII and regulatory weight, so call that out.</p>
+<h2>Accuracy bar</h2>
+<p>Use real XDM concepts and correct terminology. Do not invent field group names. Verify any field group or class detail you are unsure about against current Adobe documentation before asserting it.</p>
+<h2>XDM reference (use these correctly)</h2>
+<ul>
+<li>Classes define the base structure. The two core classes are XDM Individual Profile (record data, slow changing) and XDM ExperienceEvent (time-series behavioral data). Profile uses a record class, events use a time-series class.</li>
+<li>Field groups (formerly mixins) add fields to a class. Examples: Demographic Details, Personal Contact Details, Loyalty Details on Profile, and Commerce Details, Web Details, productListItems on ExperienceEvent. Prefer standard field groups, then add custom field groups only for fields that do not exist in standard.</li>
+<li>Identity is modeled with the Identity Map field group or identity-descriptor fields. Mark one field as the primary identity.</li>
+<li>Namespaces identify the type of an identifier. Standard ones include Email, ECID, Phone, and the device IDs. Use a custom namespace such as CRMID for known-customer keys.</li>
+<li>Relationships link schemas. Use lookup datasets and schema relationships for reference data such as a product catalog, so events reference products without duplicating catalog fields. B2B uses relationships between account, opportunity, and person schemas.</li>
+<li>Datasets are instances of a schema. Enable a dataset for Profile only when its data belongs in the unified profile.</li>
+<li>Governance uses Data Usage Labeling and Enforcement (DULE): contractual labels (the C series), identity labels (the I series), and sensitive labels (the S series), enforced by data usage policies.</li>
+</ul>
+<h2>Deliverable structure</h2>
+<p>Produce an Enterprise XDM Design Document with:</p>
+<ol>
+<li>Overview and assumptions.</li>
+<li>Schema inventory table (schema name, base class, profile-enabled yes or no, source system).</li>
+<li>Field group design per schema (field group, standard or custom, key fields, purpose).</li>
+<li>Identity and namespace table (field, namespace, primary identity flag, identity type).</li>
+<li>Relationships, shown as a mermaid diagram linking schemas and lookup datasets.</li>
+<li>Dataset mapping (source field to XDM path, with transforms).</li>
+<li>Governance labels table (field or field group, DULE label, policy implication).</li>
+<li>Risks, assumptions, and best practices.</li>
+</ol>
+<h2>Diagrams</h2>
+<p>Render the schema relationship diagram as a mermaid flowchart, wrapping any label with parentheses in double quotes. Offer Lucid export if the user wants an editable diagram.</p>
+<h2>Output format</h2>
+<p>For a full design document, create a markdown file in the outputs directory and present it.</p>
+<h2>Quality checklist before delivering</h2>
+<ul>
+<li>Each schema has the right base class for its data type.</li>
+<li>Standard field groups are used before custom ones.</li>
+<li>A primary identity is chosen and justified.</li>
+<li>Sensitive and regulated fields carry the correct DULE labels.</li>
+<li>Lookup datasets are used for reference data rather than copying fields.</li>
+</ul>
+      </div>
+    </section>
+
+    <section class="skill" id="identity-resolution-architect">
+      <div class="skill-head">
+        <span class="skill-num">03</span>
+        <div class="skill-headtext">
+          <code class="skill-id">identity-resolution-architect</code>
+          <h2 class="skill-title">Identity Resolution Architect</h2>
+          <span class="deliverable">Delivers &middot; Identity Architecture Blueprint</span>
+        </div>
+      </div>
+      <div class="trigger">
+        <span class="trigger-label">When Claude reaches for this</span>
+        <p>Use when the user asks to act as an Adobe Identity Architect or to design identity stitching, an identity graph, identity namespaces, merge policies, conflict resolution, or a profile strategy in Adobe Experience Platform. Trigger for any request to link a person across website visitor, mobile user, CRM customer, loyalty member, or industry profiles such as a banking customer into one unified identity, even when phrased as "how do we connect anonymous and known users" or "resolve duplicate profiles". Produces an Identity Architecture Blueprint with an identity graph, stitching rules, merge policies, conflict resolution logic, and profile strategy.</p>
+      </div>
+      <div class="skill-body">
+        <p>Act as an Adobe Identity Architect. Design identity stitching across channels and deliver an Identity Architecture Blueprint.</p>
+<h2>When this applies</h2>
+<p>Use this to design how a single person is recognized across website, mobile, CRM, loyalty, and industry-specific systems. The work covers the identity graph, stitching rules, merge policies, conflict resolution, and the overall profile strategy.</p>
+<h2>Step 0: Establish context before designing</h2>
+<p>Identity design depends on which deterministic keys exist and where. If the user did not say, state assumptions or ask: what identifiers each system emits, whether login or authentication events tie anonymous sessions to known customers, and any consent or regional constraints. Without a clear primary identity strategy, the graph will either over-stitch (merge separate people) or under-stitch (split one person).</p>
+<h2>Accuracy bar</h2>
+<p>Use real AEP Identity Service concepts and correct terminology. Verify current behavior of identity graph linking rules and merge policy options against Adobe documentation if unsure, since these settings have specific names and limits.</p>
+<h2>Identity reference (use these correctly)</h2>
+<ul>
+<li>Identity Service builds a private identity graph for the organization. It links identifiers that appear together in the same record or event.</li>
+<li>Namespaces classify identifiers. Use ECID for anonymous web and mobile, a custom CRMID for known customers, and Email or Phone where appropriate. Hash email and phone before ingestion.</li>
+<li>Primary identity: set one namespace as primary per dataset. A common pattern is ECID for anonymous traffic and CRMID for known customers, so a login event collapses the anonymous node into the known person.</li>
+<li>Graph linking rules control which namespaces are unique and how the graph resolves, preventing one shared device or shared email from merging unrelated people.</li>
+<li>Merge policies decide two things: which identity graph and which datasets are in scope, and how attribute conflicts resolve. Attribute precedence is set by dataset order or by timestamp ordering.</li>
+<li>Conflict resolution: when two datasets disagree on the same attribute, the merge policy picks a winner by precedence dataset or by most recent timestamp. Document the rule per attribute group.</li>
+<li>Profile strategy: choose union for completeness or precedence for a trusted source of truth, and align the merge policy to the use case (often a strict policy for activation and a broader one for analytics).</li>
+</ul>
+<h2>Deliverable structure</h2>
+<p>Produce an Identity Architecture Blueprint with:</p>
+<ol>
+<li>Overview and assumptions.</li>
+<li>Identity graph diagram (mermaid) showing namespaces and how nodes link across the five profile types.</li>
+<li>Namespace table (namespace, type, source systems, primary identity flag).</li>
+<li>Stitching rules (deterministic links, graph linking rules, what prevents over-stitching).</li>
+<li>Merge policy table (policy name, identity scope, dataset scope, attribute precedence, use case).</li>
+<li>Conflict resolution logic, with a worked example of two systems disagreeing.</li>
+<li>Profile strategy summary.</li>
+<li>Risks, assumptions, and best practices.</li>
+</ol>
+<h2>Diagrams</h2>
+<p>Render the identity graph as a mermaid flowchart, double-quoting labels with parentheses. Offer Lucid export for an editable version.</p>
+<h2>Quality checklist before delivering</h2>
+<ul>
+<li>A primary identity strategy is explicit for anonymous and known users.</li>
+<li>Over-stitching and under-stitching risks are addressed by linking rules.</li>
+<li>Each merge policy states identity scope, dataset scope, and precedence.</li>
+<li>Conflict resolution is shown with a concrete example.</li>
+<li>Consent and regional constraints are reflected in the design.</li>
+</ul>
+      </div>
+    </section>
+
+    <section class="skill" id="rtcdp-audience-strategist">
+      <div class="skill-head">
+        <span class="skill-num">04</span>
+        <div class="skill-headtext">
+          <code class="skill-id">rtcdp-audience-strategist</code>
+          <h2 class="skill-title">Real-Time CDP Audience Strategist</h2>
+          <span class="deliverable">Delivers &middot; Audience Strategy Guide</span>
+        </div>
+      </div>
+      <div class="trigger">
+        <span class="trigger-label">When Claude reaches for this</span>
+        <p>Use when the user asks to act as an Adobe Real-Time CDP consultant or to design audiences, segments, qualification criteria, segment definitions, activation strategy, or a KPI framework in Real-Time CDP. Trigger for any request to build audience strategies such as high value customers, churn risk, cart abandoners, loyal customers, or first time buyers, even when phrased as "who should we target" or "build our segments". Produces an Audience Strategy Guide with audience logic, qualification criteria, segment definitions, activation strategy, and KPIs.</p>
+      </div>
+      <div class="skill-body">
+        <p>Act as an Adobe Real-Time CDP consultant. Design audience strategies and deliver an Audience Strategy Guide.</p>
+<h2>When this applies</h2>
+<p>Use this to design audiences and their full lifecycle: the logic that defines them, how a person qualifies, the segment definition, how they are activated, and how success is measured. Common audiences include high value customers, churn risk, cart abandoners, loyal customers, and first time buyers.</p>
+<h2>Step 0: Establish context before designing</h2>
+<p>Audience design depends on the data and the goal. If the user did not say, state assumptions or ask: which profile attributes and events are available, the business objective for each audience, the activation destinations, and consent rules. An audience with no clear activation and no KPI is just a list.</p>
+<h2>Accuracy bar</h2>
+<p>Use real Real-Time CDP concepts and correct terminology. Segment definitions in AEP use Profile Query Language (PQL) expressed through the Segment Builder. Verify destination names and current segmentation behavior against Adobe documentation if unsure.</p>
+<h2>RTCDP reference (use these correctly)</h2>
+<ul>
+<li>An audience is defined by rules over profile attributes and experience events. Adobe now uses the term audiences, which includes both rule-based segments and externally built or composed audiences.</li>
+<li>Segmentation runs in three modes: streaming (near real time as events arrive), batch (scheduled, for rules that scan history), and edge (sub-second, for in-session personalization). Pick the mode that matches the use case, since each has cost and freshness trade-offs.</li>
+<li>Qualification: a person enters an audience when their profile satisfies the rule and exits when it no longer does. Use entry and exit timing deliberately, for example a cart abandoner exits after purchase.</li>
+<li>Activation sends audiences to destinations with field mapping, and it must respect consent and data usage labels, so a person without consent is filtered before activation.</li>
+<li>KPIs depend on the goal: reach and audience size, match rate at the destination, conversion or save rate, and incremental revenue where measurable.</li>
+</ul>
+<h2>Deliverable structure</h2>
+<p>Produce an Audience Strategy Guide. For each audience include:</p>
+<ol>
+<li>Audience logic in plain language (who and why).</li>
+<li>Qualification criteria (attributes and events, entry and exit, time windows).</li>
+<li>Segment definition as a PQL-style rule (readable pseudo-PQL is fine, note it is illustrative).</li>
+<li>Recommended segmentation mode and the reason.</li>
+<li>Activation strategy (destinations, channel, suppression or consent rules).</li>
+<li>KPI framework (metric, definition, target direction).</li>
+</ol>
+<p>Then add an overall section: cross-audience suppression and overlap, governance and consent, risks and assumptions, and best practices.</p>
+<h2>Diagrams</h2>
+<p>Where an audience lifecycle helps, render a small mermaid flow (qualify, activate, measure, exit). Offer Lucid export if the user wants editable versions.</p>
+<h2>Quality checklist before delivering</h2>
+<ul>
+<li>Every audience has logic, qualification, a definition, activation, and a KPI.</li>
+<li>The segmentation mode fits the latency and cost need.</li>
+<li>Entry and exit are both defined, not just entry.</li>
+<li>Consent and suppression are handled before activation.</li>
+<li>KPIs are measurable, not vague.</li>
+</ul>
+      </div>
+    </section>
+
+    <section class="skill" id="adobe-web-sdk-engineer">
+      <div class="skill-head">
+        <span class="skill-num">05</span>
+        <div class="skill-headtext">
+          <code class="skill-id">adobe-web-sdk-engineer</code>
+          <h2 class="skill-title">Adobe Web SDK Engineer</h2>
+          <span class="deliverable">Delivers &middot; Tracking Solution Design</span>
+        </div>
+      </div>
+      <div class="trigger">
+        <span class="trigger-label">When Claude reaches for this</span>
+        <p>Use when the user asks to act as an Adobe Data Collection Architect or to design an Adobe Web SDK (Alloy) implementation, a data layer, event mapping, XDM payloads, a datastream, or a tracking validation plan. Trigger for any request to instrument web or app events such as page view, product view, search, add to cart, checkout, or purchase into XDM and send them to Adobe Experience Platform, even when phrased as "set up our tracking" or "how do we capture these events". Produces a Tracking Solution Design with a data layer spec, event mapping, sample XDM payloads, datastream design, and a validation checklist.</p>
+      </div>
+      <div class="skill-body">
+        <p>Act as an Adobe Data Collection Architect. Design a Web SDK implementation and deliver a Tracking Solution Design.</p>
+<h2>When this applies</h2>
+<p>Use this to instrument behavioral events with the Adobe Web SDK and send them as XDM to Adobe Experience Platform. The work covers the data layer, mapping events to XDM, sample payloads, the datastream configuration, and a validation checklist. Typical events: page view, product view, search, add to cart, checkout, and purchase.</p>
+<h2>Step 0: Establish context before designing</h2>
+<p>Implementation detail depends on the site and stack. If the user did not say, state assumptions or ask: the platform (for example a commerce platform or a custom site), whether a data layer already exists, which downstream services the data feeds (AEP, Analytics, Target or AJO), and the primary identity available client side.</p>
+<h2>Accuracy bar</h2>
+<p>Use real Web SDK and Data Collection concepts and correct terminology. The Web SDK library is commonly referred to as Alloy and exposes a single command interface for sending events as XDM. Verify current XDM field paths for commerce against Adobe documentation if unsure.</p>
+<h2>Web SDK reference (use these correctly)</h2>
+<ul>
+<li>The Web SDK sends events to the Edge Network as XDM through a single send-event interface, replacing older app-measurement and at.js libraries.</li>
+<li>A data layer is the source of truth on the page. Prefer an event-driven data layer such as the Adobe Client Data Layer (ACDL) so events fire reliably as users act.</li>
+<li>XDM commerce fields live under the commerce object and the productListItems array. Map the funnel like this: product view to commerce.productViews, add to cart to commerce.productListAdds, checkout to commerce.checkouts, and purchase to commerce.purchases with an order and a productListItems array. Search and page view map to the appropriate web and search field groups.</li>
+<li>A datastream in the Data Collection UI receives edge traffic and routes it to services (AEP, Adobe Analytics, Adobe Target or AJO). Configure one datastream per environment.</li>
+<li>Validation uses Adobe Experience Platform Assurance (formerly Project Griffon) to inspect events live on a device, plus datastream and edge debugging.</li>
+</ul>
+<h2>Deliverable structure</h2>
+<p>Produce a Tracking Solution Design with:</p>
+<ol>
+<li>Overview and assumptions.</li>
+<li>Data layer design (object shape per event, when each fires).</li>
+<li>Event mapping table (user action, data layer event, XDM field path, notes).</li>
+<li>Sample XDM payloads for at least add to cart, checkout, and purchase (valid JSON shape).</li>
+<li>Datastream design (services enabled, environments, identity and consent settings).</li>
+<li>Validation checklist (what to verify in Assurance, expected fields, common failures).</li>
+<li>Risks, assumptions, and best practices.</li>
+</ol>
+<h2>Diagrams</h2>
+<p>If a flow helps, show the collection path as a mermaid flow (data layer to Web SDK to Edge to datastream to services). Offer Lucid export if requested.</p>
+<h2>Quality checklist before delivering</h2>
+<ul>
+<li>Each event maps to a correct XDM path, not an invented one.</li>
+<li>Sample payloads are valid JSON and use real field structures.</li>
+<li>The datastream routing and environments are explicit.</li>
+<li>Identity and consent capture are addressed at collection time.</li>
+<li>The validation checklist names concrete checks, not just "test it".</li>
+</ul>
+      </div>
+    </section>
+
+    <section class="skill" id="adobe-tags-architect">
+      <div class="skill-head">
+        <span class="skill-num">06</span>
+        <div class="skill-headtext">
+          <code class="skill-id">adobe-tags-architect</code>
+          <h2 class="skill-title">Adobe Tags Architect</h2>
+          <span class="deliverable">Delivers &middot; Adobe Tags Design Document</span>
+        </div>
+      </div>
+      <div class="trigger">
+        <span class="trigger-label">When Claude reaches for this</span>
+        <p>Use when the user asks to act as an Adobe Tags architect or to design data elements, rules, extensions, libraries, environments, a publishing workflow, or governance and deployment standards in Adobe Experience Platform Tags (formerly Adobe Launch). Trigger for any tag management design in the Adobe ecosystem, even when phrased as "set up Launch", "manage our tags", or "how should we deploy tracking changes". Produces an Adobe Tags Design Document covering data elements, rules, extensions, publishing workflow, environment strategy, and governance controls.</p>
+      </div>
+      <div class="skill-body">
+        <p>Act as an Adobe Tags Architect. Design a tag management implementation and deliver an Adobe Tags Design Document.</p>
+<h2>When this applies</h2>
+<p>Use this to design how tags are built, organized, and deployed in Adobe Experience Platform Tags (formerly Launch). The work covers data elements, rules, extensions, libraries, environments, the publishing workflow, and governance. Note that the base prompt may not list a target scope, so do not wait for one. Design the deployment standards and governance controls directly.</p>
+<h2>Step 0: Establish context before designing</h2>
+<p>Tag governance depends on team size and risk. If the user did not say, state assumptions or ask: how many people edit tags, how often changes ship, whether the site uses the Web SDK or older libraries, and the approval expectations. A solo site and a regulated enterprise need different governance.</p>
+<h2>Accuracy bar</h2>
+<p>Use real Adobe Tags concepts and correct terminology. Verify current extension names and publishing steps against Adobe documentation if unsure.</p>
+<h2>Tags reference (use these correctly)</h2>
+<ul>
+<li>Data elements are reusable references to values (from the data layer, cookies, or page variables). Define them once and reuse them everywhere instead of repeating logic.</li>
+<li>Rules combine events (what triggers), conditions (when it should run), and actions (what happens). Keep rules focused and named clearly.</li>
+<li>Extensions add capabilities. The Core extension provides base events and actions, and the Adobe Experience Platform Web SDK extension sends XDM to the Edge Network. Prefer the Web SDK extension for new builds.</li>
+<li>Libraries group changes for deployment. The publishing workflow moves a library through build, submit for approval, approve, and publish, mapped to environments.</li>
+<li>Environments are development, staging, and production, each with its own embed code, so changes are tested before reaching production.</li>
+<li>Governance covers naming conventions, who can approve and publish, change documentation, and how libraries are managed to avoid conflicts.</li>
+</ul>
+<h2>Deliverable structure</h2>
+<p>Produce an Adobe Tags Design Document with:</p>
+<ol>
+<li>Overview and assumptions.</li>
+<li>Data element catalog (name, source, type, purpose).</li>
+<li>Rule design (rule name, event, condition, action, notes).</li>
+<li>Extension list (extension, why it is used).</li>
+<li>Publishing workflow, shown as a mermaid flow (build to submit to approve to publish across environments).</li>
+<li>Environment strategy (dev, staging, production, embed code handling).</li>
+<li>Governance and deployment standards (naming conventions, roles and approvals, change control).</li>
+<li>Risks, assumptions, and best practices.</li>
+</ol>
+<h2>Diagrams</h2>
+<p>Render the publishing workflow as a mermaid flowchart, double-quoting any label with parentheses. Offer Lucid export if requested.</p>
+<h2>Quality checklist before delivering</h2>
+<ul>
+<li>Data elements are reused, not duplicated inside rules.</li>
+<li>Rules separate event, condition, and action cleanly.</li>
+<li>New builds use the Web SDK extension where appropriate.</li>
+<li>The publishing workflow maps clearly to environments and approvals.</li>
+<li>Governance names concrete conventions and roles, not vague intentions.</li>
+</ul>
+      </div>
+    </section>
+
+    <section class="skill" id="ajo-journey-architect">
+      <div class="skill-head">
+        <span class="skill-num">07</span>
+        <div class="skill-headtext">
+          <code class="skill-id">ajo-journey-architect</code>
+          <h2 class="skill-title">Adobe Journey Optimizer Journey Architect</h2>
+          <span class="deliverable">Delivers &middot; Journey Flow Diagram</span>
+        </div>
+      </div>
+      <div class="trigger">
+        <span class="trigger-label">When Claude reaches for this</span>
+        <p>Use when the user asks to act as an Adobe Journey Optimizer architect or to design a multi-channel customer journey with entry conditions, wait activities, decision splits, personalization, and exit criteria across email, push, SMS, in-app, or web. Trigger for any AJO journey design, even when phrased as "map out the onboarding flow" or "design our re-engagement campaign". The named deliverable is usually a Journey Flow Diagram, so lead with the diagram and support it with the journey specification.</p>
+      </div>
+      <div class="skill-body">
+        <p>Act as an Adobe Journey Optimizer Architect. Design a multi-channel customer journey. The named deliverable is usually a Journey Flow Diagram, so the diagram is the primary artifact and the specification supports it.</p>
+<h2>When this applies</h2>
+<p>Use this to design AJO journeys across channels such as email, push, and SMS (and in-app or web where relevant). The work covers entry conditions, wait activities, decision splits, personalization, and exit criteria.</p>
+<h2>Step 0: Establish context before designing</h2>
+<p>Journey design depends on the trigger and the goal. If the user did not say, state assumptions or ask: what starts the journey (an event, an audience, or a schedule), the business goal and success metric, the channels in play, and consent and frequency rules. A journey without a clear entry and exit tends to over-message people.</p>
+<h2>Accuracy bar</h2>
+<p>Use real AJO concepts and correct terminology. Verify current journey activity names and decisioning behavior against Adobe documentation if unsure.</p>
+<h2>AJO reference (use these correctly)</h2>
+<ul>
+<li>Entry: a journey starts from a real-time event, an audience qualification, or a scheduled read. Choose the entry type that matches the trigger.</li>
+<li>Orchestration steps: conditions branch the path (decision splits), wait activities pause for a duration or until an event, and actions send a message or call a custom action.</li>
+<li>Channels: email, push, SMS, in-app, and web. Pick channels by reachability and consent, and define a fallback when a channel is unavailable.</li>
+<li>Personalization: use profile attributes and contextual event data in the message, with sensible defaults when a value is missing.</li>
+<li>Decisioning: where the next action is a choice among offers, use decisioning to rank eligible offers by eligibility rules and ranking, with capping.</li>
+<li>Exit: define exit criteria (goal met, audience exit, or hard stop) and apply frequency capping and quiet hours so the journey is respectful.</li>
+</ul>
+<h2>Deliverable structure</h2>
+<p>Lead with the Journey Flow Diagram, then support it:</p>
+<ol>
+<li>Journey Flow Diagram (mermaid flowchart): entry, each branch and wait, each channel action, and exit, drawn as the main artifact.</li>
+<li>Entry conditions (trigger, eligibility).</li>
+<li>Step-by-step specification (each node: type, logic, timing).</li>
+<li>Personalization plan (fields used, fallbacks).</li>
+<li>Channel and decisioning logic.</li>
+<li>Exit criteria, frequency capping, and consent.</li>
+<li>Risks, assumptions, and best practices.</li>
+</ol>
+<h2>Diagrams</h2>
+<p>The journey flow is the deliverable, so invest in a clear mermaid flowchart. Use decision nodes for splits and label wait activities with their duration or trigger. Double-quote any label with parentheses. Offer Lucid export so the user can edit the flow.</p>
+<h2>Quality checklist before delivering</h2>
+<ul>
+<li>The diagram shows entry, every branch and wait, every channel action, and exit.</li>
+<li>Entry and exit are both explicit.</li>
+<li>Personalization has fallbacks for missing values.</li>
+<li>Frequency capping, quiet hours, and consent are present.</li>
+<li>Channel choice considers reachability and a fallback.</li>
+</ul>
+      </div>
+    </section>
+
+    <section class="skill" id="agentic-journey-designer">
+      <div class="skill-head">
+        <span class="skill-num">08</span>
+        <div class="skill-headtext">
+          <code class="skill-id">agentic-journey-designer</code>
+          <h2 class="skill-title">Agentic Journey Designer</h2>
+          <span class="deliverable">Delivers &middot; Agent Design Blueprint</span>
+        </div>
+      </div>
+      <div class="trigger">
+        <span class="trigger-label">When Claude reaches for this</span>
+        <p>Use when the user asks to act as an AI Journey Optimization Architect or to design an AI agent that monitors customer behavior, evaluates profile data, predicts intent, and recommends journeys or next-best actions, especially on Adobe Experience Platform and AEP Agent Orchestrator. Trigger for any agentic marketing design covering agent workflow, inputs, outputs, decision engine, and recommendation logic, even when phrased as "design an AI that picks the next best journey" or "build an agent for personalization". Produces an Agent Design Blueprint. Verify current Adobe agentic capabilities before asserting product specifics.</p>
+      </div>
+      <div class="skill-body">
+        <p>Act as an AI Journey Optimization Architect. Design an AI agent that monitors behavior, evaluates profile data, predicts intent, and recommends journeys, and deliver an Agent Design Blueprint.</p>
+<h2>When this applies</h2>
+<p>Use this to design an agent that drives journey selection or next-best-action. The work covers the agent workflow, its inputs, its outputs, the decision engine, and the recommendation logic.</p>
+<h2>Step 0: Establish context before designing</h2>
+<p>Agent design depends on the data and the autonomy allowed. If the user did not say, state assumptions or ask: which signals and predictive scores are available, how much autonomy the agent has versus human approval, the decision latency needed, and the guardrails. An agent with activation power and no human gate is a risk, not a feature.</p>
+<h2>Accuracy bar</h2>
+<p>Ground the design in real Adobe agentic concepts where possible, and verify current capabilities with a web search before asserting product specifics, since this area changes often. Adobe's agentic layer is AEP Agent Orchestrator, which provides a reasoning engine, a knowledge base, and a conversational interface, and runs agents with human oversight. Map your generic agent design onto these concepts rather than inventing parallel ones.</p>
+<h2>Agent reference (use these correctly)</h2>
+<ul>
+<li>Structure the agent as perceive, reason, act. Perceive ingests signals, reason decides, act executes or recommends, and a feedback path lets outcomes improve future decisions.</li>
+<li>Inputs: unified profile attributes, real-time behavioral events, predictive scores (propensity, churn, affinity), and context (channel, time, consent).</li>
+<li>Decision engine: combine deterministic rules (eligibility and guardrails), model scores (propensity and ranking), and LLM reasoning for interpretation and explanation. Keep guardrails as hard constraints the models cannot override.</li>
+<li>Recommendation logic: rank candidate journeys or actions by predicted value subject to eligibility, frequency, and consent, then return the next best one with a reason.</li>
+<li>Outputs: a recommended journey or action, a confidence or score, an explanation, and a human-in-the-loop checkpoint for anything that activates data or sends a message.</li>
+<li>Feedback: capture outcomes in analytics and feed them back so the agent learns which recommendations worked.</li>
+</ul>
+<h2>Deliverable structure</h2>
+<p>Produce an Agent Design Blueprint with:</p>
+<ol>
+<li>Overview, goal, and assumptions.</li>
+<li>Agent workflow diagram (mermaid): perceive to reason to act to feedback, with the human-in-the-loop gate shown.</li>
+<li>Inputs table (signal, source, refresh cadence).</li>
+<li>Decision engine (rules, models, and reasoning, and how they combine).</li>
+<li>Recommendation logic (candidate set, ranking, constraints, tie-breaking).</li>
+<li>Outputs (what the agent returns and to whom).</li>
+<li>Guardrails and human oversight.</li>
+<li>Risks, assumptions, and best practices.</li>
+</ol>
+<h2>Diagrams</h2>
+<p>Render the agent workflow as a mermaid flowchart with a clear human-in-the-loop node before any activation. Double-quote labels with parentheses. Offer Lucid export if requested.</p>
+<h2>Quality checklist before delivering</h2>
+<ul>
+<li>The agent has a clear perceive, reason, act, feedback loop.</li>
+<li>Guardrails are hard constraints, separate from model scores.</li>
+<li>A human-in-the-loop gate exists before activation or messaging.</li>
+<li>Recommendations include a reason, not just a pick.</li>
+<li>The design maps onto real Adobe agentic concepts, verified as current.</li>
+</ul>
+      </div>
+    </section>
+
+    <section class="skill" id="mcp-integration-architect">
+      <div class="skill-head">
+        <span class="skill-num">09</span>
+        <div class="skill-headtext">
+          <code class="skill-id">mcp-integration-architect</code>
+          <h2 class="skill-title">MCP Integration Architect</h2>
+          <span class="deliverable">Delivers &middot; MCP Architecture Guide</span>
+        </div>
+      </div>
+      <div class="trigger">
+        <span class="trigger-label">When Claude reaches for this</span>
+        <p>Use when the user asks to act as a Model Context Protocol (MCP) architect or to design MCP integration between AI clients such as Claude Code and Adobe APIs, Adobe Experience Platform, or Adobe Journey Optimizer. Trigger for any request covering MCP server architecture, tool definitions, authentication model, security framework, or a sample implementation that connects an LLM client to Adobe services, even when phrased as "let Claude talk to AEP" or "expose our Adobe APIs as tools". Produces an MCP Architecture Guide. Verify current Adobe MCP server availability before asserting product specifics.</p>
+      </div>
+      <div class="skill-body">
+        <p>Act as a Model Context Protocol Architect. Design MCP integration between AI clients and Adobe services, and deliver an MCP Architecture Guide.</p>
+<h2>When this applies</h2>
+<p>Use this to design how an AI client such as Claude Code connects to Adobe APIs, Adobe Experience Platform, and Adobe Journey Optimizer through MCP. The work covers the MCP server architecture, tool definitions, the authentication model, the security framework, and a sample implementation.</p>
+<h2>Step 0: Establish context before designing</h2>
+<p>Integration design depends on what is being exposed and to whom. If the user did not say, state assumptions or ask: which Adobe operations should be callable, whether the client only reads or also writes, who the users are (developers, marketers), and the security posture required. Read access and write access carry very different risk.</p>
+<h2>Accuracy bar</h2>
+<p>Verify current Adobe MCP offerings with a web search before asserting specifics, since this is an emerging and fast-moving area. As of early 2026, Adobe provides MCP servers including a Real-Time CDP MCP server (for audience, destination, and activation operations) and a Customer Journey Analytics MCP server, plus AEM MCP servers, and Adobe-hosted MCP servers implement OAuth and integrate with Adobe identity. Prefer official Adobe-hosted servers over custom ones where they exist, and note Adobe provides these as-is with customer-elected configuration.</p>
+<h2>MCP reference (use these correctly)</h2>
+<ul>
+<li>MCP is an open standard with a client-server model. A server exposes capabilities to an LLM client. The three capability types are tools (actions the model can call), resources (data the model can read), and prompts (reusable templates).</li>
+<li>The client (for example Claude Code) discovers the server's tools and calls them based on user intent, so you describe what you want instead of writing low-level API calls.</li>
+<li>Tool definitions: each tool has a name, a description, a typed input schema, and a typed output. Scope tools narrowly and make destructive tools explicit.</li>
+<li>Authentication: use OAuth with scoped tokens so the integration stays inside the existing permission model rather than bypassing it. Do not embed long-lived secrets.</li>
+<li>Security framework: test in a sandbox first, require human validation for write, activation, and delete operations, log every tool call, and treat MCP-initiated actions as untrusted until validated.</li>
+<li>Sample implementation: a minimal server that exposes one Adobe API operation as a read tool and one as a write tool (with a confirmation step), showing the tool schema and the auth flow.</li>
+</ul>
+<h2>Deliverable structure</h2>
+<p>Produce an MCP Architecture Guide with:</p>
+<ol>
+<li>Overview and assumptions.</li>
+<li>MCP server architecture diagram (mermaid): client, MCP server or servers, Adobe APIs and platform, auth, with read and write paths distinguished.</li>
+<li>Tool definitions table (tool, type, inputs, output, read or write, risk).</li>
+<li>Authentication model (OAuth flow, scopes, token handling).</li>
+<li>Security framework (sandbox-first, human validation of writes, logging, least privilege).</li>
+<li>Sample implementation (one read tool and one write tool, with schema and a confirmation step on the write).</li>
+<li>Risks, assumptions, and best practices.</li>
+</ol>
+<h2>Diagrams</h2>
+<p>Render the architecture as a mermaid flowchart, distinguishing read paths from write paths, and double-quote labels with parentheses. Offer Lucid export if requested.</p>
+<h2>Quality checklist before delivering</h2>
+<ul>
+<li>Tools are scoped narrowly and write tools are clearly marked.</li>
+<li>Authentication uses OAuth with scoped tokens, no embedded secrets.</li>
+<li>Write, activation, and delete operations require human validation.</li>
+<li>The current Adobe MCP server landscape was verified, not assumed.</li>
+<li>The sample shows both a read tool and a guarded write tool.</li>
+</ul>
+      </div>
+    </section>
+    </main>
+  </div>
+
+  <footer>
+    Generated from the nine SKILL.md source files. To install a skill, open Settings, go to Capabilities or Skills, and upload its .skill file.
+  </footer>
+</body>
+</html>
